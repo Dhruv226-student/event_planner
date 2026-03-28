@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#ffb2b7",
+            "on-surface-variant": "#d3c4b1",
+            "on-background": "#eae1da",
+            "on-primary": "#422c00",
+            "surface-dim": "#16130f",
+            "primary-fixed": "#ffdeab",
+            "outline": "#9c8f7d",
+            "primary-fixed-dim": "#f4be5d",
+            "surface-container-low": "#1f1b17",
+            "on-secondary-fixed-variant": "#89192e",
+            "inverse-on-surface": "#34302b",
+            "surface-container": "#231f1b",
+            "inverse-primary": "#7d5700",
+            "surface-variant": "#383430",
+            "surface-container-lowest": "#110e0a",
+            "on-tertiary-fixed": "#2e1500",
+            "on-tertiary-fixed-variant": "#6d3a00",
+            "on-primary-fixed": "#271900",
+            "tertiary": "#ffb77b",
+            "tertiary-container": "#e78829",
+            "primary": "#f4be5d",
+            "surface": "#16130f",
+            "on-tertiary": "#4d2700",
+            "tertiary-fixed": "#ffdcc2",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb77b",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#3d3834",
+            "outline-variant": "#4f4537",
+            "surface-container-highest": "#383430",
+            "on-tertiary-container": "#552c00",
+            "on-primary-fixed-variant": "#5f4100",
+            "inverse-surface": "#eae1da",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-error": "#690005",
+            "secondary-container": "#8d1b30",
+            "primary-container": "#c9973a",
+            "on-secondary-container": "#ff9da4",
+            "on-secondary": "#67001b",
+            "surface-container-high": "#2d2925",
+            "background": "#16130f",
+            "secondary-fixed": "#ffdadb",
+            "on-primary-container": "#4a3200",
+            "on-surface": "#eae1da",
+            "surface-tint": "#f4be5d",
+            "on-secondary-fixed": "#40000d",
+            "error": "#ffb4ab"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      background: rgba(17, 14, 10, 0.8);
+    }
+    .inner-glow {
+      box-shadow: inset 0 0 1px 1px rgba(244, 190, 93, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- Navigation Shell (TopNavBar) -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-none bg-[#110e0a]/80 backdrop-blur-md z-50 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="font-['Noto_Serif'] text-2xl font-bold text-[#f4be5d] tracking-tighter">
+      EventPro Studio
+    </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Noto_Serif'] tracking-tight text-lg text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors" href="index.html">Home</a>
+<a class="font-['Noto_Serif'] tracking-tight text-lg text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors" href="portfolio.html">Portfolio</a>
+<a class="font-['Noto_Serif'] tracking-tight text-lg text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors" href="ai-assistant.html">Consultant</a>
+<a class="font-['Noto_Serif'] tracking-tight text-lg text-[#f4be5d] border-b border-[#c9973a] pb-1" href="booking.html">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-medium hover:bg-primary transition-all duration-300 scale-95 active:scale-90">
+      Inquire Now
+    </button>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-40 pb-20 px-8 text-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none"></div>
+<div class="max-w-4xl mx-auto relative z-10">
+<span class="text-primary tracking-[0.3em] uppercase text-xs mb-4 block font-bold">Contact Us</span>
+<h1 class="font-headline text-5xl md:text-7xl font-bold text-on-background tracking-tight leading-tight mb-6">
+        Let's Start Planning Your <br/> <span class="text-primary italic">Perfect Event.</span>
+</h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto font-light">
+        Reach out and we'll respond within 2 hours on WhatsApp. Your royal celebration begins with a single conversation.
+      </p>
+</div>
+<!-- Decorative Mandala Pattern -->
+<div class="absolute -bottom-20 -right-20 opacity-[0.03] text-primary select-none pointer-events-none">
+<span class="material-symbols-outlined text-[300px]">filter_vintage</span>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-8 py-20">
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-16 items-start">
+<!-- Left Column: Inquiry Form (60%) -->
+<section class="lg:col-span-6">
+<div class="bg-surface-container rounded-xl p-8 md:p-12 inner-glow relative">
+<!-- Corner Brackets -->
+<div class="absolute top-4 right-4 text-primary/30 font-headline">[ ◆ ]</div>
+<div class="absolute bottom-4 left-4 text-primary/30 font-headline">[ ◆ ]</div>
+<h2 class="font-headline text-2xl mb-12 flex items-center gap-4">
+            Detailed Enquiry <span class="h-px bg-outline-variant/30 flex-grow"></span>
+</h2>
+<form action="#" class="space-y-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent" id="name" name="name" placeholder=" " type="text"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="name">Name</label>
+</div>
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent" id="email" name="email" placeholder=" " type="email"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="email">Email Address</label>
+</div>
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent" id="whatsapp" name="whatsapp" placeholder=" " type="text"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="whatsapp">WhatsApp Number</label>
+</div>
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent" id="city" name="city" placeholder=" " type="text"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="city">City</label>
+</div>
+<div class="relative group">
+<select class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface appearance-none" id="event-type" name="event-type">
+<option disabled="" selected="" value="">Select Event Type</option>
+<option class="bg-surface-container" value="wedding">Royal Wedding</option>
+<option class="bg-surface-container" value="corporate">Corporate Gala</option>
+<option class="bg-surface-container" value="social">Social Celebration</option>
+</select>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant" for="event-type">Event Type</label>
+</div>
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface" id="date" name="date" type="date"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant" for="date">Event Date</label>
+</div>
+<div class="relative group">
+<input class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent" id="budget" name="budget" placeholder=" " type="text"/>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="budget">Budget Range</label>
+</div>
+<div class="relative group">
+<select class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface appearance-none" id="source" name="source">
+<option disabled="" selected="" value="">How did you find us?</option>
+<option class="bg-surface-container" value="instagram">Instagram</option>
+<option class="bg-surface-container" value="referral">Referral</option>
+<option class="bg-surface-container" value="web">Search Engine</option>
+</select>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant" for="source">Source</label>
+</div>
+</div>
+<div class="relative group pt-4">
+<textarea class="peer w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary transition-colors text-on-surface placeholder-transparent resize-none" id="message" name="message" placeholder=" " rows="4"></textarea>
+<label class="absolute left-0 -top-4 text-xs uppercase tracking-widest text-on-surface-variant transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary" for="message">Tell us about your vision</label>
+</div>
+<div class="pt-8">
+<button class="w-full bg-primary-container text-on-primary-fixed py-5 rounded-lg font-bold text-lg hover:bg-primary transition-all duration-300 shadow-xl group flex justify-center items-center gap-3" type="submit">
+                Send Inquiry
+                <span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Right Column: Contact Info (40%) -->
+<aside class="lg:col-span-4 space-y-8">
+<div class="space-y-6">
+<div class="p-6 bg-surface-container-low border-l-4 border-primary/40 rounded-r-xl transition-all hover:border-primary hover:bg-surface-container">
+<h4 class="text-primary uppercase text-xs tracking-widest font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span> Phone
+            </h4>
+<p class="font-headline text-xl text-on-surface">+91 98765 43210</p>
+<p class="text-on-surface-variant text-sm mt-1">Direct inquiries &amp; Concierge</p>
+</div>
+<div class="p-6 bg-surface-container-low border-l-4 border-primary/40 rounded-r-xl transition-all hover:border-primary hover:bg-surface-container">
+<h4 class="text-primary uppercase text-xs tracking-widest font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span> Email
+            </h4>
+<p class="font-headline text-xl text-on-surface">hello@eventprostudio.com</p>
+<p class="text-on-surface-variant text-sm mt-1">Portfolio &amp; Collaboration requests</p>
+</div>
+<div class="p-6 bg-surface-container-low border-l-4 border-primary/40 rounded-r-xl transition-all hover:border-primary hover:bg-surface-container">
+<h4 class="text-primary uppercase text-xs tracking-widest font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span> Office Address
+            </h4>
+<p class="font-headline text-xl text-on-surface leading-snug">Suite 402, Royal Diamond Plaza, Vesu, Surat - 395007</p>
+</div>
+<div class="p-6 bg-surface-container-low border-l-4 border-primary/40 rounded-r-xl transition-all hover:border-primary hover:bg-surface-container">
+<h4 class="text-primary uppercase text-xs tracking-widest font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> Working Hours
+            </h4>
+<p class="font-headline text-xl text-on-surface">Mon - Sat: 10:00 AM - 08:00 PM</p>
+<p class="text-on-surface-variant text-sm mt-1">Sundays by appointment only</p>
+</div>
+</div>
+<div class="pt-8">
+<h4 class="text-on-surface-variant uppercase text-xs tracking-widest mb-6 font-bold text-center">Follow our journey</h4>
+<div class="flex justify-center gap-8">
+<a class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">photo_camera</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">video_library</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Map Section -->
+<section class="w-full h-[500px] relative overflow-hidden bg-surface-container-lowest grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background z-10 pointer-events-none"></div>
+<div class="w-full h-full flex items-center justify-center bg-surface-container-lowest" data-location="Surat" style="">
+<div class="text-center relative z-20">
+<span class="material-symbols-outlined text-primary text-6xl mb-4 animate-bounce">location_on</span>
+<p class="font-headline text-2xl">Find Us in Surat</p>
+<p class="text-on-surface-variant">Royal Diamond Plaza, Vesu</p>
+<button class="mt-6 px-8 py-3 border border-primary text-primary rounded-full hover:bg-primary hover:text-on-primary transition-all uppercase text-xs tracking-widest font-bold">Open in Maps</button>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay" data-alt="stylized architectural map overlay of a modern luxury urban district with geometric gold accents and muted dark tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnwxMmQRBn_kmePa7wV9m6vu04oJClvfbYArKVPrJe4zO8dBEpjWd3_LbLaTHjykGJ4wL3XHXGZX5OVvtyJOpniMRcobSWs4NQdWVUzm264kI80WPAdesEGaxbsvpAI8v-DbvGL_dE_5oqHVOtn5KPbJmqCqvGq5Z7YlaoxyIvv681yags8zke8pl0MwYF7ASD7xIk4jqSkeztZ3und1C0Bhw6XcKxcHWZk_AWnIoZKz9FTMhMC5p5B-qYSQvkqXYMC9py1bMNTTjA"/>
+</div>
+</section>
+<!-- Quick Contact Strip -->
+<section class="max-w-7xl mx-auto px-8 -mt-20 relative z-30 mb-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-highest p-8 rounded-xl inner-glow flex items-center gap-6 group hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div>
+<h5 class="font-headline text-lg">WhatsApp Us</h5>
+<p class="text-on-surface-variant text-sm">Instant response</p>
+</div>
+</div>
+<div class="bg-surface-container-highest p-8 rounded-xl inner-glow flex items-center gap-6 group hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<div>
+<h5 class="font-headline text-lg">Call Directly</h5>
+<p class="text-on-surface-variant text-sm">Talk to an expert</p>
+</div>
+</div>
+<div class="bg-surface-container-highest p-8 rounded-xl inner-glow flex items-center gap-6 group hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">store</span>
+</div>
+<div>
+<h5 class="font-headline text-lg">Visit Our Studio</h5>
+<p class="text-on-surface-variant text-sm">Experience the magic</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="bg-[#110e0a] border-t border-[#4f4537]/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 w-full">
+<div class="space-y-6">
+<div class="font-['Noto_Serif'] text-xl text-[#f4be5d]">EventPro Studio</div>
+<p class="text-[#c9973a]/50 text-sm leading-relaxed max-w-xs">Crafting bespoke royal experiences with meticulous precision and artistic flair since 2012.</p>
+</div>
+<div class="space-y-6">
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a]">Explore</h5>
+<ul class="space-y-4">
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Gallery</a></li>
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Our Process</a></li>
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Testimonials</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a]">Studio</h5>
+<ul class="space-y-4">
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Careers</a></li>
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Press Kit</a></li>
+<li><a class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a]">Newsletter</h5>
+<div class="flex border-b border-[#4f4537]/50 pb-2">
+<input class="bg-transparent border-none text-xs tracking-widest text-on-surface focus:ring-0 w-full uppercase" placeholder="YOUR EMAIL" type="email"/>
+<button class="text-[#f4be5d]"><span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+<p class="text-[#f4be5d]/30 text-[10px] tracking-tighter">Sign up for luxury event trends &amp; insights.</p>
+</div>
+</div>
+<div class="px-12 py-8 border-t border-[#4f4537]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-['Manrope'] text-xs uppercase tracking-[0.2em] text-[#f4be5d]/40">
+        © 2024 EventPro Studio. Crafted for Royal Occasions.
+      </div>
+<div class="flex items-center gap-6">
+<span class="text-[#f4be5d] text-sm">◆</span>
+<span class="font-['Manrope'] text-xs uppercase tracking-widest text-[#f4be5d]/40">Designed in Surat</span>
+</div>
+</div>
+</footer>
+</body></html>

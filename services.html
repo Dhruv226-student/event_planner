@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#ffb2b7",
+            "on-surface-variant": "#d3c4b1",
+            "on-background": "#eae1da",
+            "on-primary": "#422c00",
+            "surface-dim": "#16130f",
+            "primary-fixed": "#ffdeab",
+            "outline": "#9c8f7d",
+            "primary-fixed-dim": "#f4be5d",
+            "surface-container-low": "#1f1b17",
+            "on-secondary-fixed-variant": "#89192e",
+            "inverse-on-surface": "#34302b",
+            "surface-container": "#231f1b",
+            "inverse-primary": "#7d5700",
+            "surface-variant": "#383430",
+            "surface-container-lowest": "#110e0a",
+            "on-tertiary-fixed": "#2e1500",
+            "on-tertiary-fixed-variant": "#6d3a00",
+            "on-primary-fixed": "#271900",
+            "tertiary": "#ffb77b",
+            "tertiary-container": "#e78829",
+            "primary": "#f4be5d",
+            "surface": "#16130f",
+            "on-tertiary": "#4d2700",
+            "tertiary-fixed": "#ffdcc2",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb77b",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#3d3834",
+            "outline-variant": "#4f4537",
+            "surface-container-highest": "#383430",
+            "on-tertiary-container": "#552c00",
+            "on-primary-fixed-variant": "#5f4100",
+            "inverse-surface": "#eae1da",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-error": "#690005",
+            "secondary-container": "#8d1b30",
+            "primary-container": "#c9973a",
+            "on-secondary-container": "#ff9da4",
+            "on-secondary": "#67001b",
+            "surface-container-high": "#2d2925",
+            "background": "#16130f",
+            "secondary-fixed": "#ffdadb",
+            "on-primary-container": "#4a3200",
+            "on-surface": "#eae1da",
+            "surface-tint": "#f4be5d",
+            "on-secondary-fixed": "#40000d",
+            "error": "#ffb4ab"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-nav {
+      background: rgba(17, 14, 10, 0.8);
+      backdrop-filter: blur(12px);
+    }
+    .atrium-card {
+      position: relative;
+    }
+    .atrium-card::before {
+      content: '[ ◆ ]';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: #f4be5d;
+      opacity: 0.3;
+      font-family: 'Noto Serif';
+    }
+    .atrium-card::after {
+      content: '[ ◆ ]';
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      color: #f4be5d;
+      opacity: 0.3;
+      font-family: 'Noto Serif';
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Shell -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-none z-50 bg-[#110e0a]/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="font-['Noto_Serif'] text-2xl font-bold text-[#f4be5d] tracking-tighter">EventPro Studio</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight text-lg" href="index.html">Home</a>
+<a class="text-[#f4be5d] border-b border-[#c9973a] pb-1 font-['Noto_Serif'] tracking-tight text-lg" href="services.html">Services</a>
+<a class="text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight text-lg" href="portfolio.html">Portfolio</a>
+<a class="text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight text-lg" href="about.html">About</a>
+<a class="text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight text-lg" href="ai-assistant.html">Consultant</a>
+<a class="text-[#f4be5d]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight text-lg" href="booking.html">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-fixed px-6 py-2.5 rounded-lg font-semibold scale-95 active:scale-90 transition-transform shadow-lg shadow-primary/10">Inquire Now</button>
+</nav>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="px-8 md:px-20 mb-24">
+<div class="max-w-4xl">
+<h1 class="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tight leading-tight mb-8">
+          Every Event. Every Detail. <span class="text-primary-container">◆</span> Handled.
+        </h1>
+<p class="text-on-surface-variant text-xl md:text-2xl max-w-2xl font-light leading-relaxed">
+          From the first phone call to the last goodbye, we orchestrate moments that resonate with timeless elegance and royal precision.
+        </p>
+</div>
+</section>
+<!-- Service Tabs -->
+<section class="px-8 md:px-20 mb-16 overflow-x-auto">
+<div class="flex gap-4 min-w-max pb-4">
+<button class="px-8 py-3 rounded-full bg-primary-container text-on-primary-fixed font-bold border border-primary/20">All</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant/20">Weddings</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant/20">Corporate</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant/20">Social</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant/20">Destination</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant/20">Production</button>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="px-8 md:px-20 mb-28">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Card 1 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="opulent indian wedding ballroom with grand crystal chandeliers, golden draped ceilings, and white floral arrangements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgZ_TjDLV9yre_sJVt7gdXnuA1sYRz_ZUNzSAaKOWA9ES_LWiTHxQg7DxAFcX465fxtFZlnqedNkJ1TjsDu7VszmehPhvh5UbKs62bao3vRyvgCSTaowgI4OHq5vQsjq1IzOrYaNCHnM3dEWKfhDJSqg0K9Ox-8Q70tKnfBoM43HRzqbRaR6dqi22KDWqYETT6FKunMLaHA75LeFHECfXQtVqGjvAuyZmWy87Pj1PcuARwnCRloM6yILVowTjdPIfL6RaVPrWP24kl"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Wedding Management</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">Complete end-to-end orchestration of royal nuptials, ensuring every cultural nuance is celebrated with modern luxury.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Full Planning &amp; Design Concept</li>
+<li>Vendor Curation &amp; Management</li>
+<li>RSVP &amp; Guest Concierge</li>
+<li>On-site Execution &amp; Styling</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="professional corporate summit stage with high-end digital displays, modern lighting, and elegant stage seating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALrEO0EKxAWxF1xQ-h1vGM8Bh_EsM8RK8Qb7Y1UxrodXXcvjBQc9I_WMjfCx-Be2kQA52Xsb_NNIKrsI5Nj9gxBaOhvu7KNxWIHuJfYjxCtAfKGxOgXo71JJEcLttdIBq6N3uIcnvq__SqHWM_Kuq-Lo8d9wwJesNh_BBSYBGw4p_u75cQj9z7WsBqSHimdVMuYqSfyWuzzuN6axLE-I8ro9h1LvNwGl_QhA61nPV8nGNqbRBBf_z_ifjx678C3CyCM0Z8jWL22RWn"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Corporate Events</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">Precise, brand-aligned summits and galas designed to reflect corporate excellence and foster elite networking.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Keynote Production &amp; AV</li>
+<li>Brand Identity Integration</li>
+<li>Logistics &amp; Delegate Management</li>
+<li>Executive Hospitality</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="exclusive private garden party at night with golden fairy lights, luxury lounge furniture, and artisanal cocktails" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPAZVAH0SZ6ERYbZKE95P__5d5eMUMFcIUDTE3veQMOxsQxLwNIfyW5W0ry1ewF-szTEnBIeCjJ9720PykEslrbVnt1OeTi3Kd6yENTRcpcIN0ErId4kVzELo7j-2zXpVPhb8T3a-X0FBI1fq54ZL7qHrHqxSkmaXa5NeAup7qRh07Pgw1WWZcBSIKB70CvnlQO_H26vTyksa8hhjwdhIvRZXWlbz6YalitPzY8cfP5_xzCh0tVY6AmSwQO1eMLqKDdVExdK_TRy9f"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Social Celebrations</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">Intimate birthdays, anniversaries, and milestones crafted with a focus on connection and exquisite aesthetics.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Theme &amp; Atmosphere Design</li>
+<li>Gourmet Catering Coordination</li>
+<li>Live Performance Booking</li>
+<li>Photography &amp; Videography</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="destination wedding setting on a white sand beach with luxury wooden canopy and sunset ocean view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJyShCzv2qLafleF88DNqHNUarHmNPNCKMjWJECNg2v9naj9vurBS-rpXE7j5xlieBSFwjXKr1TTTAmg1kkdq7x622pyr10rmiKAgWUma81ODhyUJJjfcGqSGOCDvj_EXevRzoJ-clR2e1bZdObC4EaViYvwqotYaN29fzSk2KNX9eQeq9glhkvXViMwIQJfglQBtkj4mEiT-TF8Z7-0luxHq0y_ilz7VezAhJbp-g-l8CRnHo9xTc-tcfXt56bkBn_etpn5PNOdEn"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Destination Weddings</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">Global expertise in managing remote celebrations across world-class heritage palaces and coastal retreats.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Travel &amp; Visa Coordination</li>
+<li>Destination Scouting</li>
+<li>Multilingual Local Teams</li>
+<li>Custom Itinerary Management</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="large scale music festival stage with professional lighting rigs, smoke effects, and a massive crowd" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3Z3cppbptEZSDcEn8f83_stEHS3yQKvDhwVn1zDQmQHkeJ2W2n0wJCooQHzi10cjvW4cfwyNreKFJzJshnfly_rVLDk9lLeQPlCXz4xHctOhv14a4lnzbeyDyaIlZjLw55BiXOHO5ihi4vUXIhMriVqqRrjj8OSd19YB0a9_J8OKSltPQUkt1wMJpbmTkGvx68KVx_Gd2ogI7bstGSlfaLUPkjNRfXx0_vUPJzIO9FXseQUVu1Otli1xyuWQTphlppTAkSweUtU0E"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Concert &amp; Live Shows</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">High-octane technical production for world-class artists, featuring industry-leading sound and light design.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Stage &amp; Acoustic Design</li>
+<li>Artist Technical Riders</li>
+<li>Mass Crowd Management</li>
+<li>Pyrotechnics &amp; Visual FX</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="atrium-card bg-surface-container rounded-xl overflow-hidden group border border-outline-variant/10 shadow-xl">
+<div class="h-[400px] overflow-hidden">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="close up of luxury floral arrangements with rare white lilies and roses in ornate glass vases" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgsgKX00rnC9bPdBhQGHRgiuhz7JFiO6xfoO0HLeIx0D4Wtk-Kty3lg9vyJvQfF8FbhyVeH4fAT-hJitrxn84PCR4jb9t7Jkh6lY6roN90ah1573X1S2n3neXJrCrzP5dsQwYQJqSXy2tuAVCqNtTZpHHPMgv_EFS-tY1X4YyEuxpiHfb8hFont_4XmoJZlL_DkPn21jh-Gefp5HgcQcjwkuIx0Ys0S74tc53pKAmd6WOWCTLmDL_U1g-Gg55f_pWqhbxSDlVkOrXW"/>
+</div>
+<div class="p-10">
+<h3 class="font-headline text-3xl text-primary mb-4">Decor &amp; Florals</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-2">Transforming spaces with bespoke art installations, artisanal floral arrangements, and architectural lighting.</p>
+<div class="flex flex-col gap-4">
+<details class="group/details cursor-pointer">
+<summary class="list-none flex justify-between items-center text-primary-container font-semibold">
+                  What's included
+                  <span class="material-symbols-outlined transition-transform group-open/details:rotate-180">expand_more</span>
+</summary>
+<ul class="mt-4 space-y-2 text-on-surface-variant text-sm border-l border-primary/20 pl-4 py-2">
+<li>Concept Moodboards</li>
+<li>Bespoke Prop Fabrication</li>
+<li>Floral Architecture</li>
+<li>Atmospheric Lighting Design</li>
+</ul>
+</details>
+<button class="w-full mt-4 bg-primary-container text-on-primary-fixed py-4 rounded-lg font-bold hover:bg-primary transition-all flex items-center justify-center gap-2">
+                Get a Quote <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Timeline -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="px-8 md:px-20 text-center mb-16">
+<h2 class="font-headline text-4xl text-primary mb-4">The Royal Procession</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Our proven methodology ensures seamless execution from concept to celebration.</p>
+</div>
+<div class="px-8 md:px-20 overflow-x-auto">
+<div class="flex min-w-[1000px] justify-between relative mb-12">
+<!-- Connector Line -->
+<div class="absolute top-1/2 left-0 w-full h-px bg-primary/20 -translate-y-1/2 -z-10"></div>
+<!-- Discovery -->
+<div class="flex flex-col items-center text-center w-64">
+<div class="bg-surface-container-highest p-4 rounded-full border border-primary/30 mb-6 bg-surface">
+<span class="material-symbols-outlined text-3xl text-primary">forum</span>
+</div>
+<h4 class="font-headline text-xl text-primary-container mb-2">Discovery</h4>
+<p class="text-sm text-on-surface-variant">We dive deep into your vision, preferences, and essential non-negotiables.</p>
+</div>
+<span class="text-primary self-center pt-2">◆</span>
+<!-- Proposal -->
+<div class="flex flex-col items-center text-center w-64">
+<div class="bg-surface-container-highest p-4 rounded-full border border-primary/30 mb-6 bg-surface">
+<span class="material-symbols-outlined text-3xl text-primary">description</span>
+</div>
+<h4 class="font-headline text-xl text-primary-container mb-2">Proposal</h4>
+<p class="text-sm text-on-surface-variant">A curated creative blueprint including moodboards, budgets, and timelines.</p>
+</div>
+<span class="text-primary self-center pt-2">◆</span>
+<!-- Planning -->
+<div class="flex flex-col items-center text-center w-64">
+<div class="bg-surface-container-highest p-4 rounded-full border border-primary/30 mb-6 bg-surface">
+<span class="material-symbols-outlined text-3xl text-primary">architecture</span>
+</div>
+<h4 class="font-headline text-xl text-primary-container mb-2">Planning</h4>
+<p class="text-sm text-on-surface-variant">Rigorous vendor coordination and logistical heavy lifting managed by our elite team.</p>
+</div>
+<span class="text-primary self-center pt-2">◆</span>
+<!-- Execution -->
+<div class="flex flex-col items-center text-center w-64">
+<div class="bg-surface-container-highest p-4 rounded-full border border-primary/30 mb-6 bg-surface">
+<span class="material-symbols-outlined text-3xl text-primary">celebration</span>
+</div>
+<h4 class="font-headline text-xl text-primary-container mb-2">Execution</h4>
+<p class="text-sm text-on-surface-variant">On-site command and control to ensure every detail unfolds as perfectly as planned.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Add-on Services -->
+<section class="px-8 md:px-20 py-24">
+<h3 class="font-headline text-2xl text-primary mb-8 flex items-center gap-4">
+        Bespoke Add-ons <span class="h-px flex-grow bg-outline-variant/30"></span>
+</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">auto_awesome</span>
+<p class="text-sm font-semibold">Guest Gifting</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">local_taxi</span>
+<p class="text-sm font-semibold">Luxury Fleet</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">restaurant</span>
+<p class="text-sm font-semibold">Private Chefs</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">theater_comedy</span>
+<p class="text-sm font-semibold">Artist Liason</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">security</span>
+<p class="text-sm font-semibold">VIP Security</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg text-center border border-outline-variant/10 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">history_edu</span>
+<p class="text-sm font-semibold">Calligraphy</p>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="px-8 md:px-20 mb-32">
+<div class="bg-surface-container-highest rounded-xl p-12 md:p-20 text-center relative overflow-hidden border border-outline-variant/20">
+<!-- Decorative subtle mandala-like pattern background placeholder -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+<span class="material-symbols-outlined text-[600px]">blur_circular</span>
+</div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-6 leading-tight">Not sure which package is right for you?</h2>
+<p class="text-on-surface-variant text-lg mb-10">Schedule a private session with our lead consultants to design a custom service structure that fits your unique event needs.</p>
+<button class="bg-primary text-on-primary-fixed px-12 py-5 rounded-lg font-bold text-lg hover:bg-primary-container transition-all shadow-xl shadow-primary/20">
+            Book Free Consultation
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-[#110e0a] border-t border-[#4f4537]/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 w-full">
+<div class="space-y-6">
+<div class="font-['Noto_Serif'] text-xl text-[#f4be5d]">EventPro Studio</div>
+<p class="text-[#f4be5d]/50 text-sm leading-relaxed">
+          Crafting architectural event experiences for the world's most discerning hosts. Modern heritage, redefined.
+        </p>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Quick Links</h5>
+<ul class="space-y-4">
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Portfolio</a></li>
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Our Story</a></li>
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Press Kit</a></li>
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Privacy Policy</a></li>
+<li><a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Follow Us</h5>
+<div class="flex gap-4">
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">
+<span class="material-symbols-outlined">photo_camera</span>
+</a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+</div>
+<div class="px-12 py-8 border-t border-[#4f4537]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-['Manrope'] text-sm uppercase tracking-widest text-[#f4be5d]/50">© 2024 EventPro Studio. Crafted for Royal Occasions.</span>
+<span class="text-[#f4be5d] flex items-center gap-2">◆ <span class="text-xs uppercase tracking-widest opacity-60">Est. 2010</span> ◆</span>
+</div>
+</footer>
+</body></html>

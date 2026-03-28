@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | EventPro Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200;300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#6d3a00",
+              "on-tertiary": "#4d2700",
+              "primary": "#f4be5d",
+              "surface-variant": "#383430",
+              "inverse-on-surface": "#34302b",
+              "tertiary-fixed-dim": "#ffb77b",
+              "background": "#16130f",
+              "outline": "#9c8f7d",
+              "on-surface-variant": "#d3c4b1",
+              "on-primary": "#422c00",
+              "on-surface": "#eae1da",
+              "surface-container": "#231f1b",
+              "surface": "#16130f",
+              "on-secondary": "#67001b",
+              "on-primary-container": "#4a3200",
+              "on-primary-fixed": "#271900",
+              "error-container": "#93000a",
+              "surface-container-high": "#2d2925",
+              "on-secondary-container": "#ff9da4",
+              "on-secondary-fixed": "#40000d",
+              "surface-tint": "#f4be5d",
+              "on-primary-fixed-variant": "#5f4100",
+              "error": "#ffb4ab",
+              "inverse-surface": "#eae1da",
+              "tertiary": "#ffb77b",
+              "on-tertiary-fixed": "#2e1500",
+              "on-error-container": "#ffdad6",
+              "on-error": "#690005",
+              "primary-fixed": "#ffdeab",
+              "on-secondary-fixed-variant": "#89192e",
+              "surface-dim": "#16130f",
+              "surface-container-highest": "#383430",
+              "secondary-fixed": "#ffdadb",
+              "secondary": "#ffb2b7",
+              "tertiary-container": "#e78829",
+              "primary-fixed-dim": "#f4be5d",
+              "on-background": "#eae1da",
+              "surface-bright": "#3d3834",
+              "on-tertiary-container": "#552c00",
+              "secondary-container": "#8d1b30",
+              "surface-container-lowest": "#110e0a",
+              "secondary-fixed-dim": "#ffb2b7",
+              "outline-variant": "#4f4537",
+              "tertiary-fixed": "#ffdcc2",
+              "surface-container-low": "#1f1b17",
+              "primary-container": "#c9973a",
+              "inverse-primary": "#7d5700"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(17,14,10,0.4) 0%, rgba(22,19,15,1) 100%);
+        }
+        .card-inner-glow {
+            box-shadow: inset 0 0 12px rgba(244, 190, 93, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-[#110e0a]/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-full">
+<div class="text-2xl font-bold tracking-tighter text-[#f4be5d] font-['Noto_Serif']">
+                EventPro Studio
+            </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-[#c9973a]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight hover:scale-105 transition-transform duration-300" href="index.html">Home</a>
+<a class="text-[#c9973a]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight hover:scale-105 transition-transform duration-300" href="services.html">Services</a>
+<a class="text-[#f4be5d] border-b-2 border-[#f4be5d] pb-1 font-['Noto_Serif'] tracking-tight hover:scale-105 transition-all duration-300" href="portfolio.html">Portfolio</a>
+<a class="text-[#c9973a]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight hover:scale-105 transition-transform duration-300" href="about.html">About</a>
+<a class="text-[#c9973a]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight hover:scale-105 transition-transform duration-300" href="ai-assistant.html">Consultant</a>
+<a class="text-[#c9973a]/70 hover:text-[#f4be5d] transition-colors font-['Noto_Serif'] tracking-tight hover:scale-105 transition-transform duration-300" href="booking.html">Contact</a>
+</div>
+<div class="flex items-center gap-6">
+<a href="booking.html" class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-semibold hover:bg-primary transition-all active:scale-95">
+                    Inquire
+                </a>
+</div>
+</nav>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#f4be5d]/20 to-transparent"></div>
+</header>
+<main>
+<!-- Grand Hero Banner -->
+<section class="relative h-[870px] w-full overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover scale-105" data-alt="majestic royal Indian wedding setup with grand floral mandap, intricate gold detailing, and warm amber lighting in a palatial courtyard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBz2ne4A1FL9BkrfKFgW7DJQ2sOWb9Vw1dZFeGRt7hONKACEsX9V1pT4sO3G1Blb1y2KGKq5rSSBi2dQPYSnwCr9B5GtsuConfiZctiSDUTuzrOYtPrpIFsst7KT7UjQeWNRmEfQDg9sWohPkSO_Y7cGgV7xcPSYzidETw4qp6VgJXO91eBcf-7AGtRsgrCuYhlLrh6DcFMXpKHpeEgLTms7V10yB2x72-S4m4mrsA59BFjualzL9N58o7MOn0CU8uXpoCW8rObnHF"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-5xl">
+<span class="font-label uppercase tracking-[0.4em] text-primary text-sm mb-6 block opacity-80">The Archive of Opulence</span>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl text-on-surface mb-8 tracking-tighter leading-tight">
+                    Our Portfolio: <br/>
+<span class="italic font-light text-primary">The Art of the Exceptional</span>
+</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto font-light leading-relaxed">
+                    500+ Events. Every One Unforgettable. Crafted for the visionaries who demand nothing less than perfection.
+                </p>
+<div class="mt-12 flex justify-center items-center gap-4">
+<span class="h-px w-12 bg-primary/30"></span>
+<span class="material-symbols-outlined text-primary text-sm">diamond</span>
+<span class="h-px w-12 bg-primary/30"></span>
+</div>
+</div>
+</section>
+<!-- Filter Section -->
+<section class="sticky top-[72px] z-40 bg-surface/95 backdrop-blur-sm border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8 py-6">
+<div class="flex flex-wrap items-center justify-center gap-8 md:gap-16">
+<button class="group relative py-2 font-label text-xs uppercase tracking-widest text-primary border-b-2 border-primary">
+                        All
+                    </button>
+<button class="group relative py-2 font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+                        Weddings
+                    </button>
+<button class="group relative py-2 font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+                        Corporate
+                    </button>
+<button class="group relative py-2 font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+                        Social
+                    </button>
+<button class="group relative py-2 font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+                        Destination
+                    </button>
+</div>
+</div>
+</section>
+<!-- Immersive Grid -->
+<section class="max-w-[1600px] mx-auto px-6 py-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Item 1: Sharma Grand Wedding -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxurious indian wedding banquet hall with massive crystal chandeliers, red roses, and ornate gold table settings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyFhS1S2NZtJ7d607M4_HOzTe_gQDoqeXpgnDUWJxEkol5A1JsQxu3vSzIQKqPCmryzei8lKTAFhQqXqSs_BbFPF_kHd8NdYFKfRrjvZA3q0nLrNzKTiwqCSru8MY66fAN557e8T5fkMax4bGVYVvfZwIqSbyeMyqVuwX2JNAf_Zf7jG25Pmom6Ka6a8Fc-PVU8oGYr2q3gsR4AzabLAnWhSjXGzuC5qXwmKaD5iCs-6m2sw-Bj7siU_gvNnyM0o5-X8wlZZjfieY8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute top-4 right-4 text-primary/30 font-light text-xl">◆</div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Heritage Wedding</p>
+<h3 class="font-headline text-2xl text-on-surface">Sharma Grand Wedding</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Udaipur Palace • 800 Guests</span>
+</div>
+</div>
+</div>
+<!-- Item 2: TechCorp Product Launch -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10 md:mt-12">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="futuristic corporate event stage with neon blue lighting, holographic displays, and sleek modern seating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYVaFMjjJa2YzCia8Y024dc-tj08pfcaveAL0mKxLHfilqUKIbFhUv0cBW1zOpgJRPksP1apCblt5Sod0CUiysCu_vysKeFz40CM-vS8uKjxp95KFuaN6-DZ3f8Wwx4KhHhAI6Uagsi9GjvZB7sWNJd3ptvy-uDWhgfsPjedWoz7WZnbrkBVeoUWXOaU80svZkG94IygOWU7l5w98ZBWfhfdI5LRKLe_8wkHhS-UZWQRnylfIaBMVUXGu-PbISN29B7pahScWVUBzS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Corporate Gala</p>
+<h3 class="font-headline text-2xl text-on-surface">TechCorp Product Launch</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Silicon Valley • Keynote Event</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Patel Diamond Jubilee -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="high-end garden party at night with thousands of fairy lights hanging from ancient banyan trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtvT3c7X-vuNV2o5mgQ12qTdFI900-nbaN-eUVkaoxqJD_IekccUaAuC7M43fjQ40usSweOCpZ8B0drWFunMctRYzK-gFWqKKwH6FqpbIGrbz10NhcZZAcrHd4D9RigXPH3Re43h-CxXgS6u_yY5zSLaZzHo3Z3TkQnviQtUpuF98ykpoiEzvOfmsM4xtMVS8LAWlntpQjpgwmq_2Ng2H7bgyvJCeEywscLSFTRjkyjOu_Nni90DsMW3DY-pM2SYZKyjNlX0T0NgN6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Private Soiree</p>
+<h3 class="font-headline text-2xl text-on-surface">Patel Diamond Jubilee</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Mumbai Estate • Anniversary</span>
+</div>
+</div>
+</div>
+<!-- Item 4: TechVenture Summit -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="professional conference auditorium with premium wood paneling and gold accent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5jfLZfzqLHaMmXvuSM-SldxnHKUuUJVXHoV_1JpjxsrfD13QGmP7p_H73IBhz58-NxZRuntvgoofsQy1cMIT9Xcf6q28EsuORzypvPclqIGzTDB9ucp1IOIigrEOR-NT6MUcwk7SqdoeJ4BFI6thXmsxvlD3iAjOGm0s9VThGSAiD9o2uuvHOA6B9OCB76RIU5q8IMCZN_WLudYX8mYGqJH6wxdf82bAjrsUThbE92bjePUwAqCHyFyNSetwrbjMrMPjLLCyMObQ2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Business Summit</p>
+<h3 class="font-headline text-2xl text-on-surface">TechVenture Summit</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">London Hub • Networking</span>
+</div>
+</div>
+</div>
+<!-- Item 5: Reliance Annual Gala -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10 md:mt-12">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="stunning ballroom setup with violet and gold lighting, silk drapes, and lavish floral centerpieces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASunrOXEk3d4j-fsoUPDo3YgdIoTLRpneELRqMPCAyEJVZfR7p4sUj8i9GeJ_VA3zaxhmhHEigTxJR1Wl80FUzPprtvAbY52lsR0hX03X0ZI6SvNlDORd2tCPOcI0yBoGzxo7kbe-dNKq1Ge11M7yCGWG_b5I3Iv-J-Tsn_2YmPlYfIqtBPjq0HLpzKQvwAHiHh3uHmAGra0ktN6ttZCod4uYBrkX19MD_D7ZRaHlRq1jDImWK0GvfgLCSvN-LDX4yQvhCdHj856Ob"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Corporate Celebration</p>
+<h3 class="font-headline text-2xl text-on-surface">Reliance Annual Gala</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Grand Hyatt • 1500 Guests</span>
+</div>
+</div>
+</div>
+<!-- Item 6: Destination Maldives -->
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-surface-container card-inner-glow border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxury beachfront wedding at sunset with white silk canopies and glowing lanterns on the sand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPb_v-eMmcDLolakSbTUUQWM_JmJFWhIUC1WARFWr_ryxeSfV2PBKfC_yN-oQAFU0z_j_H7c9PyC8fN2q7Om3lg30qzJgzS_c7MtBygX7qcuq_cfVSKKMu3Zzndv0KS5e07JeHz55EAOPdrbzzk2mJCW48LJaNY6aMxi81mT0eDJLnCtNch1ALpxZYMpZUtZw8kO4M3RFaACU4jtthC4GC-vgNGh5u53v9dD0y_jIQzN-iPtKAaTlkBcthqiYVCDXPbzDdAyhO0nwd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-primary/80 mb-2">Destination Event</p>
+<h3 class="font-headline text-2xl text-on-surface">Coastal Serenity</h3>
+<div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-300">
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Maldives • Beach Wedding</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwAr_B93YFCfI5r9mYtQd3FShlwA7xIuCgFUYW_T7aZs-oW9yXr9YquuWW3m1iI4cx609n6ik3YiiDfJJmhA1kjaZUOUwB9AJiroWy-lwZhfKe6xFhysu0VbS7QHwBCPKOvcvYX8C7jPRDCT7WZoqlaiKLp2QrfT8M7a_sEAzFt4uOWMBtvwbdJr7QSfbKK-B_8G7rYwpybP33MGfkP7bawcjkYl4xOWAyC9t59jRJL17tXbGBnnYZVc7LpxeW8AzsYxPJxWmcOnA1');"></div>
+<div class="max-w-4xl mx-auto text-center px-6 relative z-10">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-8">Ready to curate your next masterpiece?</h2>
+<p class="font-body text-on-surface-variant mb-12 text-lg">Every legacy begins with a single conversation.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<button class="bg-primary-container text-on-primary-fixed px-10 py-4 rounded-lg font-semibold text-sm uppercase tracking-widest hover:bg-primary transition-all hover:scale-105 shadow-xl shadow-primary/10">
+                        Book Consultation
+                    </button>
+<button class="border border-outline-variant/30 text-primary px-10 py-4 rounded-lg font-semibold text-sm uppercase tracking-widest hover:bg-primary/5 transition-all flex items-center gap-2">
+<span>◆</span> View Services
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#110e0a] border-t border-[#4f4537]/10 w-full py-12">
+<div class="flex flex-col items-center gap-10 w-full px-4">
+<div class="flex gap-12 text-[#c9973a]/40 font-['Manrope'] text-[10px] uppercase tracking-[0.3em]">
+<a class="hover:text-[#f4be5d] transition-colors" href="#">Privacy</a>
+<a class="hover:text-[#f4be5d] transition-colors" href="#">Terms</a>
+<a class="hover:text-[#f4be5d] transition-colors" href="#">Artistry</a>
+<a class="hover:text-[#f4be5d] transition-colors" href="#">Press</a>
+</div>
+<div class="flex flex-col items-center gap-4">
+<p class="text-[#c9973a]/60 font-['Manrope'] text-[10px] uppercase tracking-[0.3em]">
+                    © 2024 EventPro Studio. All Rights Reserved. ◆ Crafted for Royalty.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary/30 text-sm">diamond</span>
+<span class="material-symbols-outlined text-primary/30 text-sm">auto_awesome</span>
+<span class="material-symbols-outlined text-primary/30 text-sm">diamond</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

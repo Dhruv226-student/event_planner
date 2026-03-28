@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Consultant | EventPro Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f4be5d",
+              "primary-container": "#c9973a",
+              "on-primary": "#422c00",
+              "surface": "#16130f",
+              "background": "#110e0a",
+              "surface-container": "#231f1b",
+              "on-surface": "#eae1da",
+              "on-surface-variant": "#d3c4b1",
+              "outline-variant": "#4f4537"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-gradient {
+            background: linear-gradient(180deg, rgba(22,19,15,0.8) 0%, rgba(17,14,10,1) 100%);
+        }
+        .diamond-pattern {
+            background-image: radial-gradient(#f4be5d 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-10 bg-surface/80 backdrop-blur-md border-bottom border-outline-variant/20">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<a href="index.html" class="text-2xl font-headline font-bold text-primary tracking-tighter flex items-center gap-2">
+    <span>◆</span> EventPro Studio
+</a>
+<div class="hidden md:flex gap-10">
+<a class="font-headline tracking-tight text-on-surface/70 hover:text-primary transition-colors" href="portfolio.html">Portfolio</a>
+<a class="font-headline tracking-tight text-primary border-b border-primary-container pb-1" href="ai-assistant.html">Consultant</a>
+<a class="font-headline tracking-tight text-on-surface/70 hover:text-primary transition-colors" href="dashboard.html">Dashboard</a>
+</div>
+<a href="booking.html" class="bg-primary text-on-primary px-6 py-2 font-headline text-sm tracking-widest uppercase hover:bg-primary-container transition-all">
+    Book Session
+</a>
+</div>
+</nav>
+
+<main class="flex-grow pt-24 pb-8 flex flex-col items-center relative overflow-hidden">
+    <!-- Background Accents -->
+    <div class="absolute inset-0 diamond-pattern pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="w-full max-w-4xl px-4 flex-grow flex flex-col z-10">
+        <!-- Chat Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-headline italic mb-2">The <span class="text-primary not-italic">Digital Consultant</span></h1>
+            <p class="text-on-surface-variant text-sm font-light tracking-widest uppercase">Expertise. Precision. Bespoke Advice.</p>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="flex-grow bg-surface-container/30 backdrop-blur-xl border border-outline-variant/30 rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+            <!-- Messages Area -->
+            <div class="flex-grow overflow-y-auto p-8 space-y-6 flex flex-col">
+                <!-- AI Message -->
+                <div class="flex gap-4 max-w-[80%]">
+                    <div class="w-10 h-10 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary">diamond</span>
+                    </div>
+                    <div class="bg-surface-container p-5 rounded-2xl rounded-tl-none border border-outline-variant/20">
+                        <p class="text-sm leading-relaxed">Good evening. I am your specialized event consultant at EventPro Studio. Whether you are envisioning a royal heritage wedding or a sleek global corporate summit, I am here to detail the possibilities. How may I assist your planning today?</p>
+                        <span class="text-[10px] text-primary/40 mt-3 block uppercase tracking-tighter">EventPro Intelligence • Just now</span>
+                    </div>
+                </div>
+
+                <!-- User Message -->
+                <div class="flex gap-4 max-w-[80%] self-end flex-row-reverse">
+                    <div class="w-10 h-10 rounded-full bg-outline-variant/20 border border-outline-variant/30 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+                    </div>
+                    <div class="bg-primary/10 p-5 rounded-2xl rounded-tr-none border border-primary/20">
+                        <p class="text-sm leading-relaxed text-on-surface">I'm looking to plan a destination wedding for 200 guests. What are some top royal locations you'd recommend?</p>
+                    </div>
+                </div>
+
+                <!-- AI Message -->
+                <div class="flex gap-4 max-w-[80%]">
+                    <div class="w-10 h-10 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary">diamond</span>
+                    </div>
+                    <div class="bg-surface-container p-5 rounded-2xl rounded-tl-none border border-outline-variant/20">
+                        <p class="text-sm leading-relaxed">An exquisite choice. For a party of 200, I recommend three of our most prestigious venue partnerships:<br/><br/>
+                        1. <span class="text-primary font-bold">Udaipur City Palace</span>: The epitome of Rajasthani royalty.<br/>
+                        2. <span class="text-primary font-bold">The Leela Palace, Jaipur</span>: For modern-day grandeur.<br/>
+                        3. <span class="text-primary font-bold">Umaid Bhawan, Jodhpur</span>: One of the world's largest private residences.<br/><br/>
+                        Would you like me to detail the logistical requirements for any of these specific locations?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 bg-surface border-t border-outline-variant/20">
+                <div class="relative flex items-center">
+                    <input type="text" placeholder="Detail your vision here..." class="w-full bg-surface-container border-outline-variant/20 rounded-full py-4 pl-6 pr-16 text-sm focus:ring-primary focus:border-primary placeholder:text-outline/50 transition-all"/>
+                    <button class="absolute right-2 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-all">
+                        <span class="material-symbols-outlined text-sm">arrow_upward</span>
+                    </button>
+                </div>
+                <div class="flex justify-center gap-6 mt-4">
+                    <button class="text-[10px] font-bold uppercase tracking-widest text-primary/60 hover:text-primary transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-xs">history</span> View Past Briefings
+                    </button>
+                    <button class="text-[10px] font-bold uppercase tracking-widest text-primary/60 hover:text-primary transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-xs">save</span> Secure Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="w-full py-6 px-8 text-center text-[10px] uppercase tracking-[0.3em] text-on-surface-variant opacity-60">
+    © 2024 EventPro Studio ◆ Crafted for the Visionaries
+</footer>
+</body></html>

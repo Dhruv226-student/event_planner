@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#f4be5d",
+              "on-tertiary-container": "#552c00",
+              "secondary": "#ffb2b7",
+              "on-tertiary-fixed": "#2e1500",
+              "on-secondary": "#67001b",
+              "surface-tint": "#f4be5d",
+              "on-surface-variant": "#d3c4b1",
+              "surface-container": "#231f1b",
+              "secondary-fixed": "#ffdadb",
+              "tertiary-fixed": "#ffdcc2",
+              "outline": "#9c8f7d",
+              "on-error-container": "#ffdad6",
+              "surface-container-highest": "#383430",
+              "surface-container-low": "#1f1b17",
+              "on-background": "#eae1da",
+              "on-tertiary": "#4d2700",
+              "tertiary-container": "#e78829",
+              "on-primary-container": "#4a3200",
+              "tertiary": "#ffb77b",
+              "primary": "#f4be5d",
+              "on-secondary-container": "#ff9da4",
+              "inverse-surface": "#eae1da",
+              "primary-fixed": "#ffdeab",
+              "primary-container": "#c9973a",
+              "on-primary": "#422c00",
+              "surface-bright": "#3d3834",
+              "surface": "#16130f",
+              "on-secondary-fixed": "#40000d",
+              "surface-container-lowest": "#110e0a",
+              "surface-container-high": "#2d2925",
+              "secondary-fixed-dim": "#ffb2b7",
+              "tertiary-fixed-dim": "#ffb77b",
+              "on-primary-fixed": "#271900",
+              "inverse-primary": "#7d5700",
+              "error-container": "#93000a",
+              "on-primary-fixed-variant": "#5f4100",
+              "on-secondary-fixed-variant": "#89192e",
+              "secondary-container": "#8d1b30",
+              "surface-dim": "#16130f",
+              "outline-variant": "#4f4537",
+              "on-surface": "#eae1da",
+              "inverse-on-surface": "#34302b",
+              "on-tertiary-fixed-variant": "#6d3a00",
+              "error": "#ffb4ab",
+              "on-error": "#690005",
+              "surface-variant": "#383430",
+              "background": "#16130f"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #110e0a; color: #eae1da; }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .inner-glow { box-shadow: inset 0 0 1px 1px rgba(244, 190, 93, 0.1); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full py-6 bg-[#110e0a] dark:bg-[#110e0a] h-screen w-64 border-r border-[#4f4537]/20 z-40">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-serif text-[#f4be5d] font-bold">EventPro Studio</h1>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mt-1">Premium Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#f4be5d] border-l-4 border-[#c9973a] bg-[#c9973a]/5 font-bold" href="leads.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="font-medium">Leads</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="tracker.html">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="event_available">event_available</span>
+<span class="font-medium">Execution</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="calendar.html">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="calendar_month">calendar_month</span>
+<span class="font-medium">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1 pt-6 border-t border-[#4f4537]/20">
+<button class="w-full mb-4 bg-primary-container text-on-primary-fixed py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> New Event
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-white/40 hover:text-[#f4be5d]" href="index.html">
+<span class="material-symbols-outlined text-xl" data-icon="open_in_new">open_in_new</span>
+<span class="text-sm">Back to Website</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-white/40 hover:text-error" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-4 mt-2">
+<div class="h-8 w-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary/20">
+<span class="text-[10px] font-bold text-primary">DK</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Dhruv Kachwala</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Administrator</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen bg-surface">
+<!-- Header / Top Bar -->
+<header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-outline-variant/20 px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-3">
+<h2 class="text-4xl font-serif font-bold tracking-tight text-on-surface">Leads <span class="text-primary text-2xl ml-2 opacity-60">(24)</span></h2>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="bg-surface-container-low border-b border-outline-variant/40 focus:border-primary focus:ring-0 text-sm pl-10 pr-4 py-2 w-64 transition-all" placeholder="Search leads..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="bg-primary-container text-on-primary-fixed px-5 py-2 rounded-md font-bold text-sm flex items-center gap-2 hover:bg-primary active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">person_add</span> Add Lead +
+                </button>
+</div>
+</header>
+<!-- Filter Tabs -->
+<section class="px-8 pt-6 pb-2 border-b border-outline-variant/10 bg-surface-container-lowest">
+<div class="flex gap-8 overflow-x-auto hide-scrollbar">
+<button class="pb-4 border-b-2 border-primary text-primary font-bold text-sm flex items-center gap-2 whitespace-nowrap">
+                    All <span class="bg-primary/10 px-2 py-0.5 rounded text-[10px]">24</span>
+</button>
+<button class="pb-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+                    Hot 🔥 <span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px]">8</span>
+</button>
+<button class="pb-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+                    Warm <span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px]">6</span>
+</button>
+<button class="pb-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+                    New <span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px]">5</span>
+</button>
+<button class="pb-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+                    Cold <span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px]">3</span>
+</button>
+<button class="pb-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-colors">
+                    Converted ✓ <span class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px]">2</span>
+</button>
+</div>
+</section>
+<div class="flex flex-1 overflow-hidden">
+<!-- Main Content Area: Table -->
+<section class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10 inner-glow">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50 border-b border-outline-variant/20">
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">#</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">Client</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">Event Type</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">Budget</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">Status</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold">Event Date</th>
+<th class="px-4 py-4 text-[10px] uppercase tracking-widest text-outline font-bold text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Selected Row -->
+<tr class="bg-primary/5 border-l-4 border-primary group cursor-pointer transition-all">
+<td class="px-4 py-5 text-xs text-on-surface-variant">01</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-primary/20 flex items-center justify-center font-serif text-primary font-bold">PM</div>
+<div>
+<p class="font-serif text-base text-primary leading-none mb-1">Priya Mehta</p>
+<p class="text-[10px] text-on-surface-variant/60 font-medium">Instagram Lead</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface">Wedding Reception</td>
+<td class="px-4 py-5 text-sm font-bold text-on-surface">₹4,50,000</td>
+<td class="px-4 py-5">
+<span class="px-2 py-1 rounded-[4px] bg-red-900/40 text-red-200 text-[10px] font-bold uppercase tracking-wider">Hot 🔥</span>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface">Tomorrow</td>
+<td class="px-4 py-5">
+<div class="flex justify-center gap-3">
+<button class="p-1.5 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest/30 transition-all cursor-pointer">
+<td class="px-4 py-5 text-xs text-on-surface-variant">02</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-surface-container-highest flex items-center justify-center font-serif text-on-surface-variant font-bold">RS</div>
+<div>
+<p class="font-serif text-base text-on-surface leading-none mb-1">Ravi Sharma</p>
+<p class="text-[10px] text-on-surface-variant/60 font-medium">Referral</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Corporate Meet</td>
+<td class="px-4 py-5 text-sm font-bold text-on-surface-variant">₹2,20,000</td>
+<td class="px-4 py-5">
+<span class="px-2 py-1 rounded-[4px] bg-orange-900/40 text-orange-200 text-[10px] font-bold uppercase tracking-wider">Warm</span>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">In 3 days</td>
+<td class="px-4 py-5">
+<div class="flex justify-center gap-3">
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest/30 transition-all cursor-pointer">
+<td class="px-4 py-5 text-xs text-on-surface-variant">03</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-surface-container-highest flex items-center justify-center font-serif text-on-surface-variant font-bold">AP</div>
+<div>
+<p class="font-serif text-base text-on-surface leading-none mb-1">Anita Patel</p>
+<p class="text-[10px] text-on-surface-variant/60 font-medium">Website</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Birthday Bash</td>
+<td class="px-4 py-5 text-sm font-bold text-on-surface-variant">₹80,000</td>
+<td class="px-4 py-5">
+<span class="px-2 py-1 rounded-[4px] bg-blue-900/40 text-blue-200 text-[10px] font-bold uppercase tracking-wider">New</span>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Today</td>
+<td class="px-4 py-5">
+<div class="flex justify-center gap-3">
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-highest/30 transition-all cursor-pointer">
+<td class="px-4 py-5 text-xs text-on-surface-variant">04</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-surface-container-highest flex items-center justify-center font-serif text-on-surface-variant font-bold">KJ</div>
+<div>
+<p class="font-serif text-base text-on-surface leading-none mb-1">Kiran Joshi</p>
+<p class="text-[10px] text-on-surface-variant/60 font-medium">LinkedIn</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Product Launch</td>
+<td class="px-4 py-5 text-sm font-bold text-on-surface-variant">₹5,80,000</td>
+<td class="px-4 py-5">
+<span class="px-2 py-1 rounded-[4px] bg-red-900/40 text-red-200 text-[10px] font-bold uppercase tracking-wider">Hot 🔥</span>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">This week</td>
+<td class="px-4 py-5">
+<div class="flex justify-center gap-3">
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">edit</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-highest/30 transition-all cursor-pointer">
+<td class="px-4 py-5 text-xs text-on-surface-variant">05</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-surface-container-highest flex items-center justify-center font-serif text-on-surface-variant font-bold">MD</div>
+<div>
+<p class="font-serif text-base text-on-surface leading-none mb-1">Meena Das</p>
+<p class="text-[10px] text-on-surface-variant/60 font-medium">Instagram</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Baby Shower</td>
+<td class="px-4 py-5 text-sm font-bold text-on-surface-variant">₹45,000</td>
+<td class="px-4 py-5">
+<span class="px-2 py-1 rounded-[4px] bg-zinc-900/60 text-zinc-400 text-[10px] font-bold uppercase tracking-wider">Cold</span>
+</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Next week</td>
+<td class="px-4 py-5">
+<div class="flex justify-center gap-3">
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:text-primary transition-colors opacity-40 hover:opacity-100"><span class="material-symbols-outlined text-lg">edit</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Detail Panel (Active: Priya Mehta) -->
+<aside class="w-[480px] border-l border-outline-variant/20 bg-surface-container overflow-y-auto relative p-8">
+<!-- Decoration Brackets -->
+<div class="absolute top-4 right-4 text-primary/30 font-serif text-xl">[ ◆ ]</div>
+<div class="absolute bottom-4 left-4 text-primary/30 font-serif text-xl">[ ◆ ]</div>
+<!-- Header Info -->
+<div class="flex flex-col items-center mb-8">
+<div class="relative mb-4">
+<img class="h-28 w-28 rounded-xl object-cover border-2 border-primary/20 p-1 bg-surface-container-highest" data-alt="high-fashion portrait of a young Indian woman with elegant jewelry and professional makeup against a dark warm background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAarQoPIItZ3PxZ7gW5AmGrmeYl8Uceuw9kjLdfV6te3nWm0rcCLKncyHxAQl4yq55s7nnslG2T5swTvYNEf_TrYPZNmv8JpQghtgSp2ZoPyJd5m9yZ0pUV-EzIHwU9Si1Rpsk64Mc-mq7LoDLUUJzB_pc0niRS5XXndVXYvIiiZbtG4goklM3z1N2TNX51PofTYKBvFHj-AOr0GNFQA5UziWy_bkJiSg1O92qn3mIGeB_ni_iJ4RRdq1SvmfVGgH-ZRz3yDdHHwXzs"/>
+<div class="absolute -bottom-2 right-0 bg-primary h-6 w-6 rounded-full flex items-center justify-center border-2 border-surface-container">
+<span class="material-symbols-outlined text-on-primary text-[14px]" data-weight="fill">verified</span>
+</div>
+</div>
+<h3 class="font-serif text-3xl font-bold text-primary">Priya Mehta</h3>
+<div class="flex items-center gap-2 mt-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs uppercase tracking-widest font-medium">South Mumbai, MH</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="grid grid-cols-3 gap-3 mb-10">
+<button class="flex flex-col items-center justify-center gap-2 py-4 rounded-lg bg-primary-container text-on-primary-fixed hover:bg-primary transition-all active:scale-95 group">
+<span class="material-symbols-outlined" data-weight="fill">call</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Call Now</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 py-4 rounded-lg border border-green-500/30 text-green-400 hover:bg-green-500/10 transition-all active:scale-95">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">WhatsApp</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 py-4 rounded-lg border border-primary/30 text-primary hover:bg-primary/10 transition-all active:scale-95">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Create Quote</span>
+</button>
+</div>
+<!-- Contact Details -->
+<div class="space-y-4 mb-10">
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/10">
+<span class="text-[10px] uppercase tracking-widest text-outline font-bold">Phone</span>
+<span class="text-sm font-medium text-on-surface">+91 98200 45XXX</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/10">
+<span class="text-[10px] uppercase tracking-widest text-outline font-bold">Email</span>
+<span class="text-sm font-medium text-on-surface">p.mehta@example.com</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant/10">
+<span class="text-[10px] uppercase tracking-widest text-outline font-bold">Source</span>
+<span class="text-sm font-medium text-primary">Instagram @priya_wed24</span>
+</div>
+</div>
+<div class="flex items-center justify-center gap-4 mb-8">
+<div class="h-px w-full bg-outline-variant/20"></div>
+<span class="text-primary opacity-60">◆</span>
+<div class="h-px w-full bg-outline-variant/20"></div>
+</div>
+<!-- Event Snapshot -->
+<div class="mb-10">
+<h4 class="font-serif text-lg text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">star</span> Event Snapshot
+                    </h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-highest/50 border border-outline-variant/20">
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mb-1">Type</p>
+<p class="text-sm font-bold text-on-surface">Wedding Reception</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-highest/50 border border-outline-variant/20">
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mb-1">Venue</p>
+<p class="text-sm font-bold text-on-surface">Taj Mahal Palace</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-highest/50 border border-outline-variant/20">
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mb-1">Guests</p>
+<p class="text-sm font-bold text-on-surface">300 Invited</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-highest/50 border border-outline-variant/20">
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mb-1">Budget</p>
+<p class="text-sm font-bold text-primary">₹4,50,000</p>
+</div>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div>
+<h4 class="font-serif text-lg text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span> Activity Timeline
+                    </h4>
+<div class="space-y-0">
+<div class="relative pl-8 pb-8">
+<div class="absolute left-[3px] top-0 h-full w-px bg-primary/10"></div>
+<div class="absolute left-0 top-1 text-primary text-[8px] leading-none">◆</div>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Jan 18, 2024</p>
+<p class="text-sm font-medium text-on-surface mt-1">Sent Quote <span class="text-primary font-bold">QT-003</span> for review.</p>
+</div>
+<div class="relative pl-8 pb-8">
+<div class="absolute left-[3px] top-0 h-full w-px bg-primary/10"></div>
+<div class="absolute left-0 top-1 text-primary text-[8px] leading-none">◆</div>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Jan 16, 2024</p>
+<p class="text-sm font-medium text-on-surface mt-1">Direct Call: Discussed floral arrangements and catering requirements.</p>
+</div>
+<div class="relative pl-8 pb-4">
+<div class="absolute left-0 top-1 text-primary text-[8px] leading-none">◆</div>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Jan 15, 2024</p>
+<p class="text-sm font-medium text-on-surface mt-1">New Enquiry received via Instagram campaign.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Mobile Bottom Nav (Authority: JSON) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-highest border-t border-outline-variant/20 flex justify-around py-3 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-weight="fill">person_search</span>
+<span class="text-[10px] font-bold">Leads</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">event</span>
+<span class="text-[10px]">Events</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Menu</span>
+</button>
+</nav>
+</main>
+<!-- Footer Component Logic (Authority: JSON) -->
+<!-- Hidden on main dashboard screens per UX suppression rule for focused views, but implied in the Canvas structure -->
+</body></html>

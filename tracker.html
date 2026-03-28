@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventPro Studio — Event Execution Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#f4be5d",
+                        "on-tertiary-container": "#552c00",
+                        "secondary": "#ffb2b7",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-secondary": "#67001b",
+                        "surface-tint": "#f4be5d",
+                        "on-surface-variant": "#d3c4b1",
+                        "surface-container": "#231f1b",
+                        "secondary-fixed": "#ffdadb",
+                        "tertiary-fixed": "#ffdcc2",
+                        "outline": "#9c8f7d",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#383430",
+                        "surface-container-low": "#1f1b17",
+                        "on-background": "#eae1da",
+                        "on-tertiary": "#4d2700",
+                        "tertiary-container": "#e78829",
+                        "on-primary-container": "#4a3200",
+                        "tertiary": "#ffb77b",
+                        "primary": "#f4be5d",
+                        "on-secondary-container": "#ff9da4",
+                        "inverse-surface": "#eae1da",
+                        "primary-fixed": "#ffdeab",
+                        "primary-container": "#c9973a",
+                        "on-primary": "#422c00",
+                        "surface-bright": "#3d3834",
+                        "surface": "#16130f",
+                        "on-secondary-fixed": "#40000d",
+                        "surface-container-lowest": "#110e0a",
+                        "surface-container-high": "#2d2925",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "on-primary-fixed": "#271900",
+                        "inverse-primary": "#7d5700",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "on-secondary-fixed-variant": "#89192e",
+                        "secondary-container": "#8d1b30",
+                        "surface-dim": "#16130f",
+                        "outline-variant": "#4f4537",
+                        "on-surface": "#eae1da",
+                        "inverse-on-surface": "#34302b",
+                        "on-tertiary-fixed-variant": "#6d3a00",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-variant": "#383430",
+                        "background": "#16130f"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #110e0a; color: #eae1da; }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .diamond-separator { color: #f4be5d; margin: 0 1rem; font-size: 0.75rem; }
+        .atrium-card { position: relative; border: 1px solid rgba(79, 69, 55, 0.2); }
+        .corner-accent { position: absolute; font-size: 0.7rem; opacity: 0.3; color: #f4be5d; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full flex justify-between items-center px-8 py-4 max-w-full bg-surface/80 dark:bg-[#110e0a]/80 backdrop-blur-md border-b border-[#4f4537]/20 z-50">
+<div class="text-2xl font-serif font-bold text-[#f4be5d] flex items-center gap-2">
+            EventPro Studio
+        </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-[#383430] hover:text-[#f4be5d] transition-colors text-sm font-medium Manrope" href="#">Services</a>
+<a class="text-on-surface-variant dark:text-[#383430] hover:text-[#f4be5d] transition-colors text-sm font-medium Manrope" href="#">Portfolio</a>
+<a class="text-on-surface-variant dark:text-[#383430] hover:text-[#f4be5d] transition-colors text-sm font-medium Manrope" href="#">About</a>
+<a class="text-on-surface-variant dark:text-[#383430] hover:text-[#f4be5d] transition-colors text-sm font-medium Manrope" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 border border-outline-variant text-[#f4be5d] text-sm font-medium rounded-lg hover:bg-primary/10 transition-all active:scale-95">Admin Panel</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-fixed text-sm font-bold rounded-lg hover:bg-primary transition-all active:scale-95 shadow-sm">Get a Quote</button>
+</div>
+</header>
+<!-- SideNav (Shared Component) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full py-6 w-64 bg-[#110e0a] border-r border-[#4f4537]/20 z-40 mt-16">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed font-bold">DK</div>
+<div>
+<p class="text-sm font-serif font-bold text-[#f4be5d]">Dhruv Kachwala</p>
+<p class="text-[10px] text-white/40 uppercase tracking-widest">Premium Management</p>
+</div>
+</div>
+<button class="w-full py-3 bg-primary-container/10 border border-primary/20 text-[#f4be5d] font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-lg">add</span> New Event
+            </button>
+</div><nav class="flex-1 space-y-1">
+<a class="flex items-center justify-between px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="dashboard.html">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="leads.html">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="person_search">person_search</span>
+<span class="font-medium">Leads</span>
+</div>
+<span class="text-[10px] bg-tertiary-container/20 text-tertiary-container px-1.5 py-0.5 rounded font-bold">5 HOT</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#f4be5d] border-l-4 border-[#c9973a] bg-[#c9973a]/5 font-bold transition-all" href="tracker.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-medium">Execution</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="calendar.html">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="calendar_month">calendar_month</span>
+<span class="font-medium">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-outline-variant/20">
+<a class="flex items-center gap-3 px-4 py-2 text-white/40 hover:text-[#f4be5d]" href="index.html">
+<span class="material-symbols-outlined text-xl" data-icon="open_in_new">open_in_new</span>
+<span class="text-sm">Back to Website</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-white/40 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-12 px-8 min-h-screen">
+<!-- Header & Stats Grid -->
+<div class="mb-12">
+<h1 class="font-serif text-5xl font-bold tracking-tight mb-8">Event Execution <span class="text-primary italic">Tracker</span></h1>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container border border-outline-variant/20 p-6 rounded-xl">
+<p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Total Events</p>
+<p class="text-4xl font-serif text-primary">03</p>
+</div>
+<div class="bg-surface-container border border-outline-variant/20 p-6 rounded-xl">
+<p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Confirmed</p>
+<p class="text-4xl font-serif text-primary">02</p>
+</div>
+<div class="bg-surface-container border border-outline-variant/20 p-6 rounded-xl">
+<p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Total Value</p>
+<p class="text-4xl font-serif text-primary">₹8.5L</p>
+</div>
+<div class="bg-surface-container border border-outline-variant/20 p-6 rounded-xl">
+<p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Team Deployed</p>
+<p class="text-4xl font-serif text-primary">24</p>
+</div>
+</div>
+</div>
+<!-- Event Cards Stack -->
+<div class="space-y-10">
+<!-- Card 1: Sharma Wedding -->
+<div class="atrium-card bg-surface-container-high rounded-xl p-8 shadow-2xl">
+<div class="corner-accent top-4 right-4">[ ◆ ]</div>
+<div class="corner-accent bottom-4 left-4">[ ◆ ]</div>
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 border-b border-outline-variant/10 pb-6">
+<div>
+<span class="inline-block bg-primary/20 text-primary-fixed-dim text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-widest mb-3">Confirmed</span>
+<h2 class="font-serif text-3xl font-bold text-on-surface">Sharma Wedding</h2>
+<p class="text-white/40 text-sm mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span> February 28, 2024
+                        </p>
+</div>
+<div class="mt-4 lg:mt-0 text-right">
+<p class="text-xs text-white/40 uppercase tracking-widest mb-1">Execution Progress</p>
+<div class="flex items-center gap-4">
+<div class="w-48 h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 50%"></div>
+</div>
+<span class="text-primary font-serif font-bold">50%</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Col 1: Team -->
+<div>
+<h3 class="text-xs font-bold text-white/60 uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">groups</span> Resources
+                        </h3>
+<div class="flex items-center gap-4 mb-6">
+<img class="w-12 h-12 rounded-lg object-cover border border-primary/30" data-alt="professional headshot of a luxury event manager in a charcoal suit, cinematic lighting, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiSbbn_ZtSFgiWIFKAeQ6Kpa5Un43qkG7qHaCrJ0gZhpzP8IO1A66OmuJFVekaP_BERB6i8LP7NqRfPyKuYg2HlFSB_Eh5V-SdGjI87xs-TZv5bmiZRbL2uQ5UlN6c3n1o6vhJkc_e_dc3D1tJjgm2EPfQHRWvvZcM8exchaNasUKMzOgG7xlKTQMpIWdl7uU5SMXnXpQ8SmQDcC0BmaObWp-8zR7rvvm5kyHQqo9g5OTneM8TELLUdIRSxNKO1DbIlesx8ZebCOeg"/>
+<div>
+<p class="text-sm font-bold">Dhruv Kachwala</p>
+<p class="text-xs text-white/40">Project Director</p>
+</div>
+</div>
+<p class="text-sm mb-4"><span class="text-primary font-bold">08</span> members deployed on-site.</p>
+<button class="text-primary text-xs font-bold uppercase tracking-widest border-b border-primary/30 pb-1 hover:text-primary-fixed transition-colors">
+                            View Full Team
+                        </button>
+</div>
+<!-- Col 2: Financials -->
+<div>
+<h3 class="text-xs font-bold text-white/60 uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">payments</span> Financials
+                        </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-xs text-white/40">Total Contract</span>
+<span class="font-serif text-xl">₹2.20,000</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-[#81c784]">Paid: ₹1.1L</span>
+<span class="text-[#f4be5d]">Due: ₹1.1L</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full flex overflow-hidden">
+<div class="bg-[#81c784] h-full" style="width: 50%"></div>
+<div class="bg-[#f4be5d] h-full" style="width: 50%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Col 3: Checklist -->
+<div>
+<h3 class="text-xs font-bold text-white/60 uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">fact_check</span> Execution Checklist
+                        </h3>
+<div class="grid grid-cols-2 gap-y-3 gap-x-6 text-sm">
+<div class="flex items-center gap-2 text-[#81c784]">
+<span>✓</span> Venue Prep
+                            </div>
+<div class="flex items-center gap-2 text-[#81c784]">
+<span>✓</span> Catering Set
+                            </div>
+<div class="flex items-center gap-2 text-primary">
+<span>◐</span> Decoration
+                            </div>
+<div class="flex items-center gap-2 text-white/20">
+<span>○</span> AV Setup
+                            </div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/10 flex justify-between items-center">
+<span class="text-xs text-white/40">12 / 20 Tasks</span>
+<span class="text-xs font-bold text-primary">60% Complete</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: TechCorp Launch (Compact) -->
+<div class="atrium-card bg-surface-container-high/50 rounded-xl p-6 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="flex items-center gap-6">
+<div class="text-center px-4 border-r border-outline-variant/20">
+<p class="text-xs text-white/40 uppercase font-bold tracking-tighter">Apr</p>
+<p class="text-2xl font-serif font-bold text-primary">10</p>
+</div>
+<div>
+<span class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Planning Phase</span>
+<h2 class="font-serif text-xl font-bold">TechCorp Product Launch</h2>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-12">
+<div class="text-right">
+<p class="text-[10px] text-white/40 uppercase tracking-widest">Team</p>
+<p class="font-bold">12 Members</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-white/40 uppercase tracking-widest">Contract</p>
+<p class="font-bold">₹5.8L</p>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Patel Birthday (Compact) -->
+<div class="atrium-card bg-surface-container-high/50 rounded-xl p-6 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="flex items-center gap-6">
+<div class="text-center px-4 border-r border-outline-variant/20">
+<p class="text-xs text-white/40 uppercase font-bold tracking-tighter">Mar</p>
+<p class="text-2xl font-serif font-bold text-primary">05</p>
+</div>
+<div>
+<span class="text-[10px] text-[#81c784] uppercase tracking-widest font-bold">Confirmed</span>
+<h2 class="font-serif text-xl font-bold">Patel Royal Birthday</h2>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-12">
+<div class="text-right">
+<p class="text-[10px] text-white/40 uppercase tracking-widest">Team</p>
+<p class="font-bold">04 Members</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-white/40 uppercase tracking-widest">Contract</p>
+<p class="font-bold">₹80k</p>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-primary hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions (Contextual for Screen) -->
+<footer class="mt-16 w-full flex flex-col md:flex-row justify-between items-center gap-6 border-t border-outline-variant/20 pt-10">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-fixed-dim hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">list_alt</span> View Full Checklist
+                </button>
+<span class="text-outline-variant">◆</span>
+<button class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">campaign</span> Notify Team
+                </button>
+<span class="text-outline-variant">◆</span>
+<button class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">send</span> Client Update
+                </button>
+</div>
+<p class="text-white/20 text-xs font-serif italic">© 2024 EventPro Studio. Crafted for Royalty.</p>
+</footer>
+</main>
+<!-- Mobile Navigation (Floating Bottom Bar) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-highest border-t border-outline-variant/20 flex justify-around py-3 px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#f4be5d]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-[10px]">Events</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px]">Plan</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | EventPro Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#ffb2b7",
+            "on-surface-variant": "#d3c4b1",
+            "on-background": "#eae1da",
+            "on-primary": "#422c00",
+            "surface-dim": "#16130f",
+            "primary-fixed": "#ffdeab",
+            "outline": "#9c8f7d",
+            "primary-fixed-dim": "#f4be5d",
+            "surface-container-low": "#1f1b17",
+            "on-secondary-fixed-variant": "#89192e",
+            "inverse-on-surface": "#34302b",
+            "surface-container": "#231f1b",
+            "inverse-primary": "#7d5700",
+            "surface-variant": "#383430",
+            "surface-container-lowest": "#110e0a",
+            "on-tertiary-fixed": "#2e1500",
+            "on-tertiary-fixed-variant": "#6d3a00",
+            "on-primary-fixed": "#271900",
+            "tertiary": "#ffb77b",
+            "tertiary-container": "#e78829",
+            "primary": "#f4be5d",
+            "surface": "#16130f",
+            "on-tertiary": "#4d2700",
+            "tertiary-fixed": "#ffdcc2",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb77b",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#3d3834",
+            "outline-variant": "#4f4537",
+            "surface-container-highest": "#383430",
+            "on-tertiary-container": "#552c00",
+            "on-primary-fixed-variant": "#5f4100",
+            "inverse-surface": "#eae1da",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-error": "#690005",
+            "secondary-container": "#8d1b30",
+            "primary-container": "#c9973a",
+            "on-secondary-container": "#ff9da4",
+            "on-secondary": "#67001b",
+            "surface-container-high": "#2d2925",
+            "background": "#16130f",
+            "secondary-fixed": "#ffdadb",
+            "on-primary-container": "#4a3200",
+            "on-surface": "#eae1da",
+            "surface-tint": "#f4be5d",
+            "on-secondary-fixed": "#40000d",
+            "error": "#ffb4ab"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Manrope', sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Noto Serif', serif; }
+    .glass-effect { backdrop-filter: blur(20px); }
+    .diamond-separator::after { content: '◆'; color: #f4be5d; margin: 0 1rem; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface">
+<!-- TopNavBar (Shared Component Execution) -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-none bg-[#110e0a]/80 backdrop-blur-md z-50 shadow-[0_4px_30px_rgba(0,0,0,0.1)] bg-gradient-to-b from-[#f4be5d]/5 to-transparent">
+<div class="font-['Noto_Serif'] text-2xl font-bold text-[#f4be5d] tracking-tighter">EventPro Studio</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-on-surface-variant dark:text-on-surface-variant/40 hover:text-primary transition-colors font-medium text-sm" href="index.html">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant/40 hover:text-primary transition-colors font-medium text-sm" href="services.html">Services</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant/40 hover:text-primary transition-colors font-medium text-sm" href="portfolio.html">Portfolio</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-medium text-sm transition-all duration-300" href="about.html">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant/40 hover:text-primary transition-colors font-medium text-sm" href="ai-assistant.html">Consultant</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant/40 hover:text-primary transition-colors font-medium text-sm" href="booking.html">Contact</a>
+</nav>
+<button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-md font-semibold tracking-tight scale-95 active:scale-90 transition-transform">Inquire Now</button>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-[921px] flex items-center justify-center overflow-hidden pt-20">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40" data-alt="Luxurious grand ballroom interior with warm golden lighting, ornate crystal chandeliers, and sophisticated flower arrangements for a high-end gala" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk-hB8449Ne3QYiXjBVvPUgh62t_PrVxfG2uDXqY_rPMKRtdm3Spq_f78ErPwkgY6E8LMrX0PdoU8ghiR9e6jbKPE6Na_Hsz-0gAD0OFoDZD3ONkOa5EQlmSAtnS6Cr99IvawoahQ_mb978JFLm4KlkFx3tW62xnThK1JZv4T-ikqu--K-sU4XOQps-YgWx9zVMGbSzu9G45i0NWKci5LLO9VACQKssBGIYUTBNIcJ9z1PJU0mpCqGyNkvY8Q8RjPrGsiq4Vb8IqZv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center max-w-4xl px-6">
+<span class="text-primary font-label uppercase tracking-[0.3em] text-sm mb-6 block">Est. 2013</span>
+<h1 class="text-5xl md:text-7xl font-bold text-on-background mb-8 leading-[1.1] tracking-tight">
+        Born from a Passion for <span class="text-primary">Perfect Moments.</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant font-light leading-relaxed max-w-2xl mx-auto">
+        We started EventPro Studio in 2013 with a singular vision: to transform standard celebrations into extraordinary legacies.
+      </p>
+</div>
+</section>
+<!-- Our Story Section -->
+<section class="py-24 px-6 md:px-20 max-w-7xl mx-auto">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="relative group">
+<div class="absolute -inset-4 border border-outline-variant opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<img class="relative z-10 w-full aspect-[4/5] object-cover rounded-md shadow-2xl" data-alt="Diverse group of professional event planners in black attire laughing and collaborating around a large wooden table in a sunlit modern studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCDDJFjSJeZc3i2iOvsxXgXRIPNr6V7hOPOg0c360Rvncr3iJzBO86HOOmi4vWVuGxXWg1HVdkR6nS6gOsL--lhJE3tG_5_crUhLwZHezrKTVzglPVDNRzF5a42OfQyOkRBeiMCnJSYP0Vt4LEeZYSKTlEik_vQT73cnt4pBGmnDFmejxctKCXC-wm2Dsv_bat4DEUy9bmGL2shHzgjsU3kFFBEdPwrsK3PUOt6pTegGld4i7eeryBnhIjHU6dRJE4BD_8eK7ppApe"/>
+<div class="absolute bottom-6 right-6 z-20 bg-surface-container p-6 border-l-4 border-primary">
+<p class="font-headline italic text-primary text-lg">"Excellence is in the detail."</p>
+</div>
+</div>
+<div>
+<h2 class="text-4xl font-bold mb-8 text-primary-fixed-dim">The Genesis of Grandeur</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed text-lg">
+<p>What began as a small collective of creative minds has evolved into India's premier event design powerhouse. We believe that every occasion tells a story, and our role is to be the master storytellers.</p>
+<p>Over the past decade, we have refined our craft by blending traditional hospitality with cutting-edge production technology. From intimate mountaintop proposals to grand-scale royal weddings, our commitment remains the same: Absolute Perfection.</p>
+</div>
+<div class="mt-12 pt-12 border-t border-outline-variant/30">
+<p class="font-headline text-2xl text-on-surface mb-2">Priya Nair &amp; Rohan Mehta</p>
+<p class="text-primary tracking-widest uppercase text-xs">Founding Partners</p>
+<div class="mt-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Decorative signature representation -->
+<svg class="text-primary" fill="none" height="60" stroke="currentColor" stroke-width="2" viewbox="0 0 180 60" width="180">
+<path d="M10 45C30 45 40 15 60 15C80 15 90 45 110 45C130 45 140 15 170 15" stroke-linecap="round"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Strip -->
+<section class="bg-surface-container py-16 border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div>
+<div class="text-4xl md:text-5xl font-bold text-primary mb-2">500+</div>
+<div class="text-xs uppercase tracking-[0.2em] text-on-surface-variant">Events Executed</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-bold text-primary mb-2">12+</div>
+<div class="text-xs uppercase tracking-[0.2em] text-on-surface-variant">Global Cities</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-bold text-primary mb-2">40+</div>
+<div class="text-xs uppercase tracking-[0.2em] text-on-surface-variant">Creative Minds</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-bold text-primary mb-2">98%</div>
+<div class="text-xs uppercase tracking-[0.2em] text-on-surface-variant">Satisfaction Rate</div>
+</div>
+</div>
+</section>
+<!-- Our Values -->
+<section class="py-24 px-6 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Our Core Pillars</h2>
+<div class="flex items-center justify-center text-primary gap-2">
+<span class="w-12 h-[1px] bg-outline-variant"></span>
+<span class="material-symbols-outlined text-sm">diamond</span>
+<span class="w-12 h-[1px] bg-outline-variant"></span>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Devotion Card -->
+<div class="p-10 bg-surface-container border border-outline-variant/10 rounded-xl hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform group-hover:scale-110">volunteer_activism</span>
+<h3 class="text-2xl font-bold mb-4 text-on-background">Devotion</h3>
+<p class="text-on-surface-variant leading-relaxed">Unwavering commitment to our clients' vision, treating every project with the sacred care it deserves.</p>
+</div>
+<!-- Precision Card -->
+<div class="p-10 bg-surface-container border border-outline-variant/10 rounded-xl hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform group-hover:scale-110">architecture</span>
+<h3 class="text-2xl font-bold mb-4 text-on-background">Precision</h3>
+<p class="text-on-surface-variant leading-relaxed">From logistics to lighting, our obsession with detail ensures a seamless and flawless execution every time.</p>
+</div>
+<!-- Trust Card -->
+<div class="p-10 bg-surface-container border border-outline-variant/10 rounded-xl hover:border-primary/30 transition-all group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform group-hover:scale-110">handshake</span>
+<h3 class="text-2xl font-bold mb-4 text-on-background">Trust</h3>
+<p class="text-on-surface-variant leading-relaxed">Built on transparency and reliability, our relationships with vendors and clients are the heart of our success.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Meet the Team -->
+<section class="py-24 px-6 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<h2 class="text-4xl font-bold mb-4">The Visionaries</h2>
+<p class="text-on-surface-variant max-w-md">The collective brilliance behind India's most celebrated occasions.</p>
+</div>
+<div class="h-[1px] flex-grow bg-outline-variant/30 hidden md:block mx-12 mb-4"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Member 1 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Portrait of a sophisticated South Asian man in a charcoal suit, Dhruv Kachwala, standing in a refined architectural setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYA4Oc7XI5q5Whv4UDHL_x-32rglrLqTLHAhE1GyeJh_1e5Jax0OIBUTKpgWzLKRBJR2_jsdjsU_Z_hKYL9R3gipcLxx9uLbviyeTHXiL456hAJDMnaT1DXD34aXIj8yY3v3-6LqlNYLubLPruuRw_8u4vtB8whu-kWUhq8hYZH_LwazGKj0DE_pD5vg4_o46LIJHo-Q-bwz6zc6yQinKOxAYBlD3zHOFoLiiXSnH3fy0GA0apl_FYyvsJM00gQc7cuRcV_mwv10pI"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold text-on-background">Dhruv Kachwala</h4>
+<p class="text-primary text-sm uppercase tracking-widest mt-1">Creative Director</p>
+</div>
+<!-- Member 2 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up portrait of Priya Nair, a professional Indian woman with an elegant smile, wearing designer business attire in a soft-lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkc_YnSoMRtnRj34vdPLmzLb7ACnIQeGXC3yX9TS5UuKHG9HcFOtmBBwZXb1dvtW5TWZkZbvLBCRUIttz6aHsu6F-pFMD901BxmaX8kVztd_z6M-XzT65k_NRtcFY3NcIxIHiLLKFpJhcguk7URGw3HXw9I_60My6KTQ61YlJ4ySsmpSQQc9mBwTGTX7AviyKK0_BEswzysElmj7WFtrpX52jt9FjHu7BflANatjeOk7DqCTnNW3h-zLS6yQb0pCh6zUYfmrTowZmc"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold text-on-background">Priya Nair</h4>
+<p class="text-primary text-sm uppercase tracking-widest mt-1">Strategy Head</p>
+</div>
+<!-- Member 3 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Headshot of Rohan Mehta, a modern professional man with dark hair, wearing a sleek black turtleneck against a minimalist grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCau4X0M6fyFQW8BbRAV8ctq5KkU3jcx0gyyesRNHZ235SybeUx8Qyyy6xX8Z3C-3ULaNqDbLsp6MjkTdbd4V4AcnkpMT7G-6h_c6G9QwVwZTLQGdvO5UmF0sEo1ZajGiTzjpZT5YrsHsR3LJU9t0mX_TmXrrNq-oAXpWglHcflPgOEcX46EuLckJkSogaVHjSScyujKY1uRIazhfxIM3bCbIqGu2AUWbbfMCkZYSoUAOpCLfTxnWbWXSH91tTFldj0duXgQaBMscax"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold text-on-background">Rohan Mehta</h4>
+<p class="text-primary text-sm uppercase tracking-widest mt-1">Production Lead</p>
+</div>
+<!-- Member 4 -->
+<div class="group">
+<div class="relative aspect-[3/4] overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Portrait of Sneha Patel, an accomplished event designer, looking confident in an office with artistic decor and warm ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAnBwvdz5FFkblG-9B_5UGrfH_ZUaA0TMpB9VaZqAt6PPw9i2kYO0ZyDribwohjepdGouzgeUKD3WxJC3nUS4TAx3GnPniaxE8MhmXncAEB00YuGbaylhiTOaijnnwUmzti6yLZT2XpLg0nuHcrufB-zpcaBQkpRu2V9RpE9Oe9X9HHIG8d1UkSuSr9Wl1D35-zLYInLzxSMgxpnw3P2kyHm8jV6gIB4czRJeOrMfB_4DliAhjtq-BAiUOPOOlkxSdXUOCBV3OjFZS"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h4 class="text-xl font-bold text-on-background">Sneha Patel</h4>
+<p class="text-primary text-sm uppercase tracking-widest mt-1">Floral Architect</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Awards Section -->
+<section class="py-24 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 mb-12">
+<h2 class="text-3xl font-bold text-on-background flex items-center gap-4">
+        Accolades &amp; Recognition
+        <span class="h-[1px] flex-grow bg-outline-variant/20"></span>
+</h2>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-8 px-6 md:px-20 pb-8">
+<!-- Award Card 1 -->
+<div class="min-w-[300px] bg-surface-container p-8 rounded-xl border-l-2 border-primary">
+<div class="text-primary-fixed mb-4 text-sm font-bold uppercase tracking-tighter italic">2023</div>
+<h4 class="text-xl font-headline mb-2">Best Destination Wedding Planner</h4>
+<p class="text-on-surface-variant text-sm">International Event Awards, Dubai</p>
+</div>
+<!-- Award Card 2 -->
+<div class="min-w-[300px] bg-surface-container p-8 rounded-xl border-l-2 border-primary">
+<div class="text-primary-fixed mb-4 text-sm font-bold uppercase tracking-tighter italic">2022</div>
+<h4 class="text-xl font-headline mb-2">Creative Excellence Award</h4>
+<p class="text-on-surface-variant text-sm">Designers Guild of India</p>
+</div>
+<!-- Award Card 3 -->
+<div class="min-w-[300px] bg-surface-container p-8 rounded-xl border-l-2 border-primary">
+<div class="text-primary-fixed mb-4 text-sm font-bold uppercase tracking-tighter italic">2021</div>
+<h4 class="text-xl font-headline mb-2">Sustainable Event Pioneer</h4>
+<p class="text-on-surface-variant text-sm">Eco-Event Consortium</p>
+</div>
+<!-- Award Card 4 -->
+<div class="min-w-[300px] bg-surface-container p-8 rounded-xl border-l-2 border-primary">
+<div class="text-primary-fixed mb-4 text-sm font-bold uppercase tracking-tighter italic">2020</div>
+<h4 class="text-xl font-headline mb-2">Luxury Service of the Year</h4>
+<p class="text-on-surface-variant text-sm">Grand Hospitality Summits</p>
+</div>
+<!-- Award Card 5 -->
+<div class="min-w-[300px] bg-surface-container p-8 rounded-xl border-l-2 border-primary">
+<div class="text-primary-fixed mb-4 text-sm font-bold uppercase tracking-tighter italic">2019</div>
+<h4 class="text-xl font-headline mb-2">Most Innovative Production</h4>
+<p class="text-on-surface-variant text-sm">Production World Asia</p>
+</div>
+</div>
+</section>
+<!-- Clients Strip -->
+<section class="bg-surface-container-lowest py-10 border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-40">
+<span class="text-primary font-headline text-lg uppercase tracking-[0.4em]">Tata Group</span>
+<span class="text-primary font-headline text-lg uppercase tracking-[0.4em]">Reliance</span>
+<span class="text-primary font-headline text-lg uppercase tracking-[0.4em]">Mahindra</span>
+<span class="text-primary font-headline text-lg uppercase tracking-[0.4em]">Aditya Birla</span>
+<span class="text-primary font-headline text-lg uppercase tracking-[0.4em]">HDFC Bank</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto bg-primary-container/10 border border-primary/20 rounded-2xl p-12 md:p-20 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl">auto_awesome</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-on-background">Ready to work with us?</h2>
+<p class="text-on-surface-variant text-lg mb-10 max-w-xl mx-auto">
+        Let's begin the journey of creating your next masterpiece. Our consultants are ready to bring your vision to life.
+      </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-on-primary-fixed px-8 py-4 rounded-md font-bold tracking-wide transition-all hover:shadow-[0_0_20px_rgba(244,190,93,0.3)]">Plan Your Event</button>
+<button class="border border-outline px-8 py-4 rounded-md font-bold text-primary tracking-wide hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span>
+          Call Us Now
+        </button>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component Execution) -->
+<footer class="bg-[#110e0a] border-t border-[#4f4537]/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 w-full">
+<div class="md:col-span-1">
+<div class="font-['Noto_Serif'] text-xl text-[#f4be5d] mb-6">EventPro Studio</div>
+<p class="text-[#c9973a]/60 font-['Manrope'] text-sm tracking-wide leading-relaxed">Defining the pinnacle of event production since 2013. Serving global visionaries across the continents.</p>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Quick Links</h5>
+<div class="flex flex-col gap-4">
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Terms of Service</a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Press Kit</a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors font-['Manrope'] text-sm uppercase tracking-widest" href="#">Careers</a>
+</div>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Connect</h5>
+<div class="flex gap-6">
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+<a class="text-[#f4be5d]/50 hover:text-[#f4be5d] transition-colors" href="#"><span class="material-symbols-outlined">location_on</span></a>
+</div>
+</div>
+<div>
+<h5 class="font-['Manrope'] text-sm uppercase tracking-widest text-[#c9973a] mb-6">Newsletter</h5>
+<div class="relative">
+<input class="w-full bg-transparent border-b border-[#4f4537]/40 py-2 text-on-surface focus:border-[#f4be5d] outline-none transition-all placeholder:text-[#c9973a]/30" placeholder="Email address" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-[#f4be5d] opacity-80 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-12 py-8 border-t border-[#4f4537]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-[#c9973a]/40 font-['Manrope'] text-[10px] uppercase tracking-widest">© 2024 EventPro Studio. Crafted for Royal Occasions.</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#f4be5d]"></span>
+<span class="text-[#f4be5d] font-['Manrope'] text-[10px] uppercase tracking-widest">Premium Partner</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventPro Studio — Event Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#f4be5d",
+                        "on-tertiary-container": "#552c00",
+                        "secondary": "#ffb2b7",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-secondary": "#67001b",
+                        "surface-tint": "#f4be5d",
+                        "on-surface-variant": "#d3c4b1",
+                        "surface-container": "#231f1b",
+                        "secondary-fixed": "#ffdadb",
+                        "tertiary-fixed": "#ffdcc2",
+                        "outline": "#9c8f7d",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#383430",
+                        "surface-container-low": "#1f1b17",
+                        "on-background": "#eae1da",
+                        "on-tertiary": "#4d2700",
+                        "tertiary-container": "#e78829",
+                        "on-primary-container": "#4a3200",
+                        "tertiary": "#ffb77b",
+                        "primary": "#f4be5d",
+                        "on-secondary-container": "#ff9da4",
+                        "inverse-surface": "#eae1da",
+                        "primary-fixed": "#ffdeab",
+                        "primary-container": "#c9973a",
+                        "on-primary": "#422c00",
+                        "surface-bright": "#3d3834",
+                        "surface": "#16130f",
+                        "on-secondary-fixed": "#40000d",
+                        "surface-container-lowest": "#110e0a",
+                        "surface-container-high": "#2d2925",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "on-primary-fixed": "#271900",
+                        "inverse-primary": "#7d5700",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "on-secondary-fixed-variant": "#89192e",
+                        "secondary-container": "#8d1b30",
+                        "surface-dim": "#16130f",
+                        "outline-variant": "#4f4537",
+                        "on-surface": "#eae1da",
+                        "inverse-on-surface": "#34302b",
+                        "on-tertiary-fixed-variant": "#6d3a00",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-variant": "#383430",
+                        "background": "#16130f"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #110e0a;
+            color: #eae1da;
+            font-family: 'Manrope', sans-serif;
+        }
+        .serif-display { font-family: 'Noto Serif', serif; }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1f1b17; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c9973a; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full py-6 bg-[#110e0a] dark:bg-[#110e0a] h-screen w-64 border-r border-[#4f4537]/20 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-serif text-[#f4be5d] font-bold">EventPro Studio</h1>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-widest mt-1">Premium Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="leads.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="font-medium">Leads</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="tracker.html">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="event_available">event_available</span>
+<span class="font-medium">Execution</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#f4be5d] border-l-4 border-[#c9973a] bg-[#c9973a]/5 font-bold" href="calendar.html">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-medium">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-[#f4be5d] hover:bg-[#c9973a]/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#f4be5d]" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full py-3 px-4 bg-primary-container text-on-primary-fixed rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Event
+            </button>
+<div class="pt-6 border-t border-[#4f4537]/20 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-white/40 hover:text-[#f4be5d]" href="index.html">
+<span class="material-symbols-outlined text-xl" data-icon="open_in_new">open_in_new</span>
+<span class="text-sm">Back to Website</span>
+</a>
+<a class="flex items-center gap-3 text-white/40 hover:text-[#f4be5d] transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 min-h-screen bg-surface flex flex-col">
+<!-- Header Section -->
+<header class="w-full px-8 py-10 flex justify-between items-end border-b border-[#4f4537]/10">
+<div>
+<h2 class="serif-display text-4xl font-bold text-primary tracking-tight">March 2025</h2>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant font-medium">
+<span>Events Management Hub</span>
+<span class="text-primary/40">◆</span>
+<span>Sovereign View</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 border border-outline-variant/30 rounded-lg hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-6 py-2 border border-outline-variant/30 rounded-lg hover:border-primary/50 transition-colors font-medium text-sm">Today</button>
+<button class="p-2 border border-outline-variant/30 rounded-lg hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</header>
+<!-- Calendar and Panel Layout -->
+<section class="flex flex-1 flex-col lg:flex-row overflow-hidden">
+<!-- Calendar Grid (65%) -->
+<div class="flex-[0.65] p-8 border-r border-[#4f4537]/10">
+<div class="grid grid-cols-7 gap-px bg-[#4f4537]/20 border border-[#4f4537]/20 rounded-xl overflow-hidden shadow-2xl">
+<!-- Day Headers -->
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Sun</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Mon</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Tue</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Wed</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Thu</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Fri</div>
+<div class="bg-surface-container-low py-4 text-center text-xs font-bold uppercase tracking-widest text-on-surface-variant">Sat</div>
+<!-- Week 1 (Starts Sat) -->
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">23</div>
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">24</div>
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">25</div>
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">26</div>
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">27</div>
+<div class="bg-surface-container-lowest h-32 p-3 opacity-30">28</div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10">
+<span class="serif-display text-lg">1</span>
+</div>
+<!-- Week 2 -->
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">2</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">3</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">4</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10 relative">
+<span class="serif-display text-lg">5</span>
+<div class="mt-2 px-2 py-1 bg-secondary-container/30 border border-secondary/20 rounded-md text-[10px] text-secondary font-bold truncate">Patel Birthday</div>
+</div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">6</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">7</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">8</span></div>
+<!-- Week 3 -->
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">9</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10 relative">
+<span class="serif-display text-lg">10</span>
+<div class="mt-2 px-2 py-1 bg-primary-container/30 border border-primary/20 rounded-md text-[10px] text-primary font-bold truncate">Mehta Site Visit</div>
+</div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">11</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">12</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">13</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">14</span></div>
+<!-- TODAY - MARCH 15 -->
+<div class="bg-surface-container-high h-32 p-3 border-2 border-primary/50 relative shadow-[inset_0_0_20px_rgba(244,190,93,0.1)]">
+<div class="flex justify-between items-start">
+<span class="serif-display text-2xl font-bold text-primary">15</span>
+<span class="material-symbols-outlined text-primary text-xs" data-icon="star" data-weight="fill">star</span>
+</div>
+<div class="mt-2 px-2 py-1 bg-secondary-container text-white text-[10px] font-bold rounded-md shadow-lg truncate ring-1 ring-white/20">Mehta Wedding</div>
+</div>
+<!-- Week 4 -->
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">16</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">17</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10 relative">
+<span class="serif-display text-lg">18</span>
+<div class="mt-2 px-2 py-1 bg-blue-900/40 border border-blue-400/30 rounded-md text-[10px] text-blue-300 font-bold truncate">Client Call - Joshi</div>
+</div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">19</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">20</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">21</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10 relative">
+<span class="serif-display text-lg">22</span>
+<div class="mt-2 px-2 py-1 bg-purple-900/40 border border-purple-400/30 rounded-md text-[10px] text-purple-300 font-bold truncate">Vendor Meeting</div>
+</div>
+<!-- Week 5 -->
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">23</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">24</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">25</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">26</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">27</span></div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10 relative">
+<span class="serif-display text-lg">28</span>
+<div class="mt-2 px-2 py-1 bg-emerald-900/40 border border-emerald-400/30 rounded-md text-[10px] text-emerald-300 font-bold truncate">Sharma Corp Meet</div>
+</div>
+<div class="bg-surface-container-lowest h-32 p-3 border-r border-b border-[#4f4537]/10"><span class="serif-display text-lg">29</span></div>
+</div>
+</div>
+<!-- Detail Panel (35%) -->
+<aside class="flex-[0.35] bg-surface-container-low/50 p-8 flex flex-col gap-8 relative overflow-hidden">
+<!-- Background Mandala (Subtle) -->
+<div class="absolute -right-20 -top-20 opacity-5 pointer-events-none">
+<svg class="text-primary fill-current" height="400" viewbox="0 0 100 100" width="400">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5"></circle>
+<path d="M50 5 L55 45 L95 50 L55 55 L50 95 L45 55 L5 50 L45 45 Z"></path>
+</svg>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="serif-display text-2xl font-bold">March 15, 2025</h3>
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest border border-primary/20 rounded-full">Today</span>
+</div>
+<!-- Event Card -->
+<div class="bg-surface-container-highest rounded-xl p-6 border border-outline-variant/30 shadow-xl">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h4 class="serif-display text-xl text-primary-fixed-dim font-bold">Mehta Wedding</h4>
+<p class="text-on-surface-variant text-sm mt-1">Grand Royal Celebration</p>
+</div>
+<div class="bg-secondary-container/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="celebration">celebration</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary/70" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">7:00 PM onwards</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary/70" data-icon="location_on">location_on</span>
+<span class="text-sm font-medium">Royal Palace Ballroom, Jaipur</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary/70" data-icon="groups">groups</span>
+<div class="flex items-center gap-2">
+<img alt="Team Lead" class="w-6 h-6 rounded-full border border-primary/30" data-alt="portrait of a professional male event manager with a warm smile and sharp suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdEMqwnsKUoj6QBFXeXUgjRm73sAvXfe1ld-VWAadJpVosUjHjSYPUNT5zFwVOsSQlVazWmSr9KVxymjX92Hn2YxmD7vo_v1Z0ug7fo_As3HW5fqbsPi3mZRjeu7WXeGA9KrClBm8W019sFRtPNPVpXHFH0tONGaXaTmyYO9P95dRj7Y0eTAVwu3bqnVe7_4sfCvAF5-rgmeecFQgiacbGVmF2Lf-H_nB1o2B3WaDahKUXvQ92fshOBBHeqMPbNfBiZBL_cG8QfIyx"/>
+<span class="text-sm font-medium">Lead: Dhruv K.</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex gap-3">
+<button class="flex-1 py-3 bg-primary-container text-on-primary-fixed rounded-xl font-bold text-sm hover:scale-[1.02] transition-transform">Manage Event</button>
+<button class="p-3 border border-outline-variant/30 rounded-xl hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-auto relative z-10">
+<button class="w-full group py-4 border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-primary/40 hover:bg-primary/5 transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="add">add</span>
+</div>
+<span class="text-sm font-bold tracking-wide uppercase text-on-surface-variant group-hover:text-primary">Schedule New Appointment</span>
+</button>
+</div>
+</aside>
+</section>
+<!-- Bottom Summary Section -->
+<footer class="bg-surface-container-lowest border-t border-[#4f4537]/20 p-8">
+<div class="flex items-center gap-3 mb-6">
+<span class="serif-display text-lg font-bold text-primary">Monthly Overview</span>
+<span class="text-primary/40">◆</span>
+<span class="text-xs text-on-surface-variant uppercase tracking-[0.2em]">6 Events Scheduled</span>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 custom-scrollbar">
+<!-- Event Tile 1 -->
+<div class="min-w-[280px] bg-surface p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-3 group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">March 05</span>
+<span class="px-2 py-0.5 bg-secondary-container/10 text-secondary text-[8px] border border-secondary/20 rounded uppercase">Social</span>
+</div>
+<h5 class="serif-display font-bold">Patel Birthday Gala</h5>
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="location_city">location_city</span>
+                        Sky Garden Lounge
+                    </div>
+</div>
+<!-- Event Tile 2 -->
+<div class="min-w-[280px] bg-surface p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-3 group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">March 10</span>
+<span class="px-2 py-0.5 bg-primary-container/10 text-primary text-[8px] border border-primary/20 rounded uppercase">Logistics</span>
+</div>
+<h5 class="serif-display font-bold">Site Visit - Mehta Manor</h5>
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="location_city">location_city</span>
+                        Civil Lines Estate
+                    </div>
+</div>
+<!-- Event Tile 3 -->
+<div class="min-w-[280px] bg-surface p-4 rounded-xl border-2 border-primary/20 ring-1 ring-primary/10 flex flex-col gap-3 group">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">March 15</span>
+<span class="px-2 py-0.5 bg-primary text-on-primary-fixed text-[8px] rounded uppercase">Critical</span>
+</div>
+<h5 class="serif-display font-bold text-primary-fixed-dim">Mehta Royal Wedding</h5>
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="location_city">location_city</span>
+                        The Royal Palace
+                    </div>
+</div>
+<!-- Event Tile 4 -->
+<div class="min-w-[280px] bg-surface p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-3 group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">March 18</span>
+<span class="px-2 py-0.5 bg-blue-900/20 text-blue-300 text-[8px] border border-blue-400/20 rounded uppercase">Consult</span>
+</div>
+<h5 class="serif-display font-bold">Client Call: Mr. Joshi</h5>
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="video_call">video_call</span>
+                        Zoom Conference
+                    </div>
+</div>
+<!-- Event Tile 5 -->
+<div class="min-w-[280px] bg-surface p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-3 group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">March 22</span>
+<span class="px-2 py-0.5 bg-purple-900/20 text-purple-300 text-[8px] border border-purple-400/20 rounded uppercase">B2B</span>
+</div>
+<h5 class="serif-display font-bold">Vendor Design Review</h5>
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="palette">palette</span>
+                        Studio Headquarters
+                    </div>
+</div>
+</div>
+</footer>
+</main>
+<!-- FAB for quick access -->
+<button class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>
